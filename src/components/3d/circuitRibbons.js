@@ -4,10 +4,10 @@ import * as THREE from 'three';
 const RibbonShader = {
   uniforms: {
     uTime: { value: 0 },
-    uColorBase: { value: new THREE.Color(0x0a0406) },
-    uColorGlow: { value: new THREE.Color(0xFF163D) },
-    uColorHighlight: { value: new THREE.Color(0xFF8A65) },
-    uPulseSpeed: { value: 2.5 },
+    uColorBase: { value: new THREE.Color(0xD9E2EC) },
+    uColorGlow: { value: new THREE.Color(0x315F9D) },
+    uColorHighlight: { value: new THREE.Color(0x345C7A) },
+    uPulseSpeed: { value: 2.2 },
     uPulseFrequency: { value: 8.0 }
   },
   vertexShader: `

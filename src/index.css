@@ -10,41 +10,41 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Primary Light Editorial Palette */
-  --bg-ivory: #F4F0E8;
-  --bg-sand: #EAE4D7;
-  --bg-sand-light: #FBF9F4;
-  --text-charcoal: #20231F;
-  --text-muted: #60665D;
-  --text-dim: #8E948B;
+  /* Primary Light OpenJarvis Palette */
+  --bg-ivory: #FFFFFF;
+  --bg-sand: #F3F6FB;
+  --bg-sand-light: #F7F9FC;
+  --text-charcoal: #23344D;
+  --text-muted: #57657A;
+  --text-dim: #6A788B;
   
-  --accent-olive: #8D9679;
-  --accent-olive-soft: rgba(141, 150, 121, 0.14);
-  --accent-sand: #D9C6B0;
+  --accent-olive: #315F9D;
+  --accent-olive-soft: rgba(49, 95, 157, 0.12);
+  --accent-sand: #E1E6EE;
   
-  --border-light: rgba(32, 35, 31, 0.12);
-  --border-subtle: rgba(32, 35, 31, 0.07);
+  --border-light: #E1E6EE;
+  --border-subtle: rgba(225, 230, 238, 0.65);
 
-  /* Signature Dark Section Palette */
-  --bg-dark: #171917;
-  --bg-dark-elevated: #202320;
-  --text-dark-headline: #F1F0E9;
-  --text-dark-muted: #9DA198;
-  --text-dark-dim: #6B7066;
-  --accent-lime: #B7CA76;
-  --accent-lime-soft: rgba(183, 202, 118, 0.14);
-  --border-dark: rgba(241, 240, 233, 0.12);
+  /* Architectural Dark Section Palette */
+  --bg-dark: #243443;
+  --bg-dark-elevated: #1D2B37;
+  --text-dark-headline: #FFFFFF;
+  --text-dark-muted: #AAB9C2;
+  --text-dark-dim: #6A788B;
+  --accent-lime: #315F9D;
+  --accent-lime-soft: rgba(49, 95, 157, 0.16);
+  --border-dark: rgba(225, 230, 238, 0.15);
 
   /* Reference A & B — Hero & Video Section Tokens */
-  --bg-hero: #090A0D;
-  --text-warm-white: #F5F3EE;
-  --text-dark-body: #A5A7B0;
-  --accent-gold: #D7AE67;
-  --accent-gold-gradient: linear-gradient(135deg, #F4D089 0%, #D7AE67 55%, #B88B42 100%);
-  --bg-cream: #F5F0D0;
-  --text-ink: #242538;
-  --text-cream-body: #4A4C5E;
-  --border-cream: rgba(36, 37, 56, 0.12);
+  --bg-hero: #243443;
+  --text-warm-white: #FFFFFF;
+  --text-dark-body: #AAB9C2;
+  --accent-gold: #315F9D;
+  --accent-gold-gradient: linear-gradient(135deg, #315F9D 0%, #224878 100%);
+  --bg-cream: #F3F6FB;
+  --text-ink: #23344D;
+  --text-cream-body: #57657A;
+  --border-cream: #E1E6EE;
 
   /* Shared Layout Tokens */
   --radius-xs: 4px;
@@ -54,10 +54,10 @@
   --radius-full: 9999px;
 
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FDFCFA;
-  --border-card: rgba(32, 35, 31, 0.09);
-  --header-bg: rgba(244, 240, 232, 0.92);
-  --header-bg-scrolled: rgba(244, 240, 232, 0.98);
+  --bg-card-hover: #F7F9FC;
+  --border-card: #E1E6EE;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.98);
 
   --max-width: 1240px;
   --container-pad: 32px;
@@ -68,35 +68,35 @@
 }
 
 [data-theme="dark"] {
-  /* Dark Mode Palette Tokens */
-  --bg-ivory: #090A0E;
-  --bg-sand: #11141C;
-  --bg-sand-light: #161A24;
-  --text-charcoal: #F1F3F7;
-  --text-muted: #9BA1B0;
-  --text-dim: #6B7280;
+  /* Dark Mode Palette Tokens - OpenJarvis Deep Navy */
+  --bg-ivory: #16202C;
+  --bg-sand: #1B2837;
+  --bg-sand-light: #243443;
+  --text-charcoal: #F7F9FC;
+  --text-muted: #AAB9C2;
+  --text-dim: #6A788B;
   
-  --accent-olive: #D7AE67;
-  --accent-olive-soft: rgba(215, 174, 103, 0.16);
-  --accent-sand: #1E2433;
+  --accent-olive: #315F9D;
+  --accent-olive-soft: rgba(49, 95, 157, 0.22);
+  --accent-sand: #243443;
   
-  --border-light: rgba(255, 255, 255, 0.1);
-  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(225, 230, 238, 0.16);
+  --border-subtle: rgba(225, 230, 238, 0.08);
 
-  --bg-card: #12151E;
-  --bg-card-hover: #181C28;
-  --border-card: rgba(255, 255, 255, 0.1);
+  --bg-card: #1D2B38;
+  --bg-card-hover: #243443;
+  --border-card: rgba(225, 230, 238, 0.16);
 
-  --bg-cream: #111319;
-  --text-ink: #F1F3F7;
-  --text-cream-body: #9BA1B0;
-  --border-cream: rgba(255, 255, 255, 0.1);
+  --bg-cream: #1B2837;
+  --text-ink: #F7F9FC;
+  --text-cream-body: #AAB9C2;
+  --border-cream: rgba(225, 230, 238, 0.16);
 
-  --bg-dark: #07080A;
-  --bg-dark-elevated: #0F1218;
+  --bg-dark: #121A24;
+  --bg-dark-elevated: #16202C;
 
-  --header-bg: rgba(9, 10, 14, 0.9);
-  --header-bg-scrolled: rgba(9, 10, 14, 0.98);
+  --header-bg: rgba(22, 32, 44, 0.92);
+  --header-bg-scrolled: rgba(22, 32, 44, 0.98);
 }
 
 /* Accessible CSS Reset */

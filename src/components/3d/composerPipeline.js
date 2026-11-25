@@ -10,9 +10,9 @@ const CinematicPostShader = {
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
-    uGrainIntensity: { value: 0.045 },
-    uVignetteDarkness: { value: 1.25 },
-    uVignetteOffset: { value: 0.95 }
+    uGrainIntensity: { value: 0.02 },
+    uVignetteDarkness: { value: 0.45 },
+    uVignetteOffset: { value: 1.1 }
   },
   vertexShader: `
     varying vec2 vUv;
@@ -64,13 +64,13 @@ export function createComposerPipeline(renderer, scene, camera, width, height) {
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
 
-  // 2. Selective Unreal Bloom Pass (calibrated for dramatic crimson & orange emissives)
+  // 2. Selective Unreal Bloom Pass (calibrated for light architectural geometry)
   const bloomResolution = new THREE.Vector2(width, height);
   const bloomPass = new UnrealBloomPass(
     bloomResolution,
-    1.25,  // strength
-    0.50,  // radius
-    0.68   // threshold (keeps deep black shadows crisp while neon conduits bloom)
+    0.38,  // strength (restrained for bright architectural spaces)
+    0.35,  // radius
+    0.82   // threshold (prevents white architectural surfaces from blowing out)
   );
   composer.addPass(bloomPass);
 

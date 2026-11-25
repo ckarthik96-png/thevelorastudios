@@ -8,26 +8,26 @@ export function createVoxelFormations() {
   const count = 380;
   const geometry = new THREE.BoxGeometry(0.85, 0.85, 0.85);
 
-  // Deep obsidian reflective material with subtle dark burgundy undertone
+  // Architectural deep navy reflective material
   const material = new THREE.MeshStandardMaterial({
-    color: 0x090406,
-    roughness: 0.20,
-    metalness: 0.92,
-    envMapIntensity: 1.2
+    color: 0x243443,
+    roughness: 0.28,
+    metalness: 0.40,
+    envMapIntensity: 1.1
   });
 
   const instancedMesh = new THREE.InstancedMesh(geometry, material, count);
   instancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
-  // Accent glowing cubes in crimson red and fiery orange
+  // Accent glowing cubes in OpenJarvis primary blue
   const accentCount = 75;
   const accentGeom = new THREE.BoxGeometry(0.55, 0.55, 0.55);
   const accentMaterial = new THREE.MeshStandardMaterial({
-    color: 0xFF163D,
-    emissive: 0xFF3D00,
-    emissiveIntensity: 2.4,
-    roughness: 0.12,
-    metalness: 0.95
+    color: 0x315F9D,
+    emissive: 0x224878,
+    emissiveIntensity: 1.4,
+    roughness: 0.15,
+    metalness: 0.85
   });
   const accentMesh = new THREE.InstancedMesh(accentGeom, accentMaterial, accentCount);
   accentMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
