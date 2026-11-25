@@ -5,6 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   preview: {
+    host: '0.0.0.0',
+    port: 4173,
+    strictPort: true,
     allowedHosts: [
       'operated-wrapping-subtle-monica.trycloudflare.com',
       '.trycloudflare.com',
