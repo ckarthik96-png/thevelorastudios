@@ -1,28 +1,27 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Menu, X, Compass } from 'lucide-react';
+import { Sparkles, Menu, X, Compass, ExternalLink } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 import { EXPERIENCE_SECTIONS } from '../../data/experienceData';
 
 export default function ExperienceNav({ currentSectionIndex, onNavigateToSection, onOpenModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const currentSec = EXPERIENCE_SECTIONS[currentSectionIndex] || EXPERIENCE_SECTIONS[0];
 
   return (
     <header className="experience-nav-header" role="banner">
       <div className="experience-nav-inner">
-        {/* Brand Logo */}
+        {/* Brand Logo & Version Badge */}
         <div className="experience-nav-left">
           <Link to="/" className="experience-nav-logo" title="Return to Velora Studios Home">
             <BrandLogo theme="dark" size="default" />
           </Link>
-          <div className="experience-nav-tracker font-mono">
-            <span className="tracker-dot" />
-            <span className="tracker-text">SEC {currentSec.number} // {currentSec.id.toUpperCase()}</span>
+          <div className="experience-nav-version font-mono">
+            <span className="version-dot" />
+            <span className="version-tag">v1.0</span>
           </div>
         </div>
 
-        {/* Center Desktop Section Links */}
+        {/* Center Desktop Section Links with Video-Style Capsule Active Pill */}
         <nav className="experience-nav-center" aria-label="Experience Sections">
           {EXPERIENCE_SECTIONS.map((sec, idx) => (
             <button
@@ -31,8 +30,8 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
               className={`experience-nav-tab font-mono ${currentSectionIndex === idx ? 'is-active' : ''}`}
               onClick={() => onNavigateToSection(idx)}
             >
-              <span>{sec.number}</span>
-              <span className="tab-title">{sec.id}</span>
+              <span className="tab-num">{sec.number}</span>
+              <span className="tab-title">{sec.id.toUpperCase()}</span>
             </button>
           ))}
         </nav>
@@ -40,7 +39,7 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
         {/* Right CTA Actions */}
         <div className="experience-nav-right">
           <Link to="/" className="experience-nav-classic-link font-mono" title="Switch to Classic Website">
-            <Compass size={14} />
+            <Compass size={13} />
             <span>Classic Site</span>
           </Link>
 
@@ -49,7 +48,7 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
             className="btn btn-primary experience-nav-cta"
             onClick={onOpenModal}
           >
-            <Sparkles size={14} />
+            <Sparkles size={13} />
             <span>Start a Project</span>
           </button>
 
@@ -86,14 +85,14 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
                 <button
                   key={sec.id}
                   type="button"
-                  className={`experience-mobile-link font-serif ${currentSectionIndex === idx ? 'is-active' : ''}`}
+                  className={`experience-mobile-link font-mono ${currentSectionIndex === idx ? 'is-active' : ''}`}
                   onClick={() => {
                     onNavigateToSection(idx);
                     setMobileMenuOpen(false);
                   }}
                 >
-                  <span className="sec-num font-mono">{sec.number}</span>
-                  <span className="sec-name">{sec.headline}</span>
+                  <span className="sec-num">{sec.number}</span>
+                  <span className="sec-name">{sec.headlineLine1} {sec.headlineLine2}</span>
                 </button>
               ))}
             </nav>

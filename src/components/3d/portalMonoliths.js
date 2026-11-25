@@ -1,8 +1,13 @@
 import * as THREE from 'three';
 
 /**
- * Creates the cinematic Portal Arches, Monoliths, Center Vanishing Core,
- * Sky Wireframe Crystals, and Glowing Floor Cubes matching the master mockup.
+ * Creates the cinematic 3D scene modules matching the reference video:
+ * 1. Receding tunnel of concentric portal arches
+ * 2. Crystalline neural lattice network (Section 04)
+ * 3. Colonnade of obsidian monoliths with vertical neon light strips
+ * 4. Vanishing horizon core with wireframe cage
+ * 5. Sky geometric wireframe crystals
+ * 6. Grounded & floating beveled glowing cubes
  */
 export function createPortalMonoliths() {
   const group = new THREE.Group();
@@ -11,7 +16,7 @@ export function createPortalMonoliths() {
   const geometries = [];
   const materials = [];
 
-  // 1. Materials with calibrated emissives for crisp 3D definition
+  // 1. Calibrated materials for crisp geometry and rich embers
   const obsidianMat = new THREE.MeshStandardMaterial({
     color: 0x080406,
     roughness: 0.18,
@@ -22,7 +27,7 @@ export function createPortalMonoliths() {
   const emberNeonMat = new THREE.MeshStandardMaterial({
     color: 0xFF5722,
     emissive: 0xFF3D00,
-    emissiveIntensity: 1.85,
+    emissiveIntensity: 2.0,
     roughness: 0.08,
     metalness: 0.92
   });
@@ -31,7 +36,7 @@ export function createPortalMonoliths() {
   const crimsonNeonMat = new THREE.MeshStandardMaterial({
     color: 0xFF1744,
     emissive: 0xFF1744,
-    emissiveIntensity: 1.65,
+    emissiveIntensity: 1.8,
     roughness: 0.10,
     metalness: 0.90
   });
@@ -62,7 +67,7 @@ export function createPortalMonoliths() {
   });
   materials.push(glowingCubeMat);
 
-  // 2. Receding Tunnel of Concentric Portal Arches (centered at y = 3.6 so they ground into the floor)
+  // 2. Receding Tunnel of Concentric Portal Arches (centered at y = 3.6)
   const portalArchesConfig = [
     { z: -44, radius: 10.2, tube: 0.22, emissiveMat: emberNeonMat },
     { z: -54, radius: 8.6, tube: 0.20, emissiveMat: crimsonNeonMat },
@@ -95,7 +100,44 @@ export function createPortalMonoliths() {
     });
   });
 
-  // 3. Central Horizon Vanishing Core (at z = -88, y = 3.6)
+  // 3. Section 04: Crystalline Neural Network Lattice (frame 00:12 in video)
+  const latticeGroup = new THREE.Group();
+  latticeGroup.position.set(-4, 7, -26);
+
+  const latticeOuterGeo = new THREE.IcosahedronGeometry(3.6, 1);
+  geometries.push(latticeOuterGeo);
+  const latticeOuterMesh = new THREE.Mesh(latticeOuterGeo, wireframeOrangeMat);
+  latticeGroup.add(latticeOuterMesh);
+
+  const latticeInnerGeo = new THREE.DodecahedronGeometry(2.0, 0);
+  geometries.push(latticeInnerGeo);
+  const latticeInnerMat = new THREE.MeshStandardMaterial({
+    color: 0xFFB300,
+    emissive: 0xFF5722,
+    emissiveIntensity: 2.8,
+    roughness: 0.12,
+    metalness: 0.92
+  });
+  materials.push(latticeInnerMat);
+  const latticeInnerMesh = new THREE.Mesh(latticeInnerGeo, latticeInnerMat);
+  latticeGroup.add(latticeInnerMesh);
+
+  // Pulsating vertex node points
+  const nodeGeo = new THREE.SphereGeometry(0.14, 8, 8);
+  geometries.push(nodeGeo);
+  const nodeMat = new THREE.MeshBasicMaterial({ color: 0xFFE082 });
+  materials.push(nodeMat);
+
+  const posAttr = latticeOuterGeo.attributes.position;
+  for (let i = 0; i < posAttr.count; i += 3) {
+    const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
+    nodeMesh.position.set(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i));
+    latticeGroup.add(nodeMesh);
+  }
+
+  group.add(latticeGroup);
+
+  // 4. Central Horizon Vanishing Core (at z = -88, y = 3.6)
   const coreGemGeo = new THREE.OctahedronGeometry(1.6, 0);
   geometries.push(coreGemGeo);
   const coreGemMat = new THREE.MeshStandardMaterial({
@@ -110,14 +152,13 @@ export function createPortalMonoliths() {
   coreGem.position.set(0, 3.6, -88);
   group.add(coreGem);
 
-  // Wireframe cage surrounding the vanishing core
   const coreCageGeo = new THREE.IcosahedronGeometry(2.8, 1);
   geometries.push(coreCageGeo);
   const coreCage = new THREE.Mesh(coreCageGeo, wireframeOrangeMat);
   coreCage.position.set(0, 3.6, -88);
   group.add(coreCage);
 
-  // 4. Sky Geometric Wireframe Crystals (upper right sky matching mockup)
+  // 5. Sky Geometric Wireframe Crystals (upper right sky matching video)
   const skyCrystalGeo = new THREE.IcosahedronGeometry(2.2, 0);
   geometries.push(skyCrystalGeo);
   const skyCrystal = new THREE.Mesh(skyCrystalGeo, wireframeGoldMat);
@@ -132,7 +173,7 @@ export function createPortalMonoliths() {
   skyCrystal2.rotation.set(-0.3, 0.4, 0.5);
   group.add(skyCrystal2);
 
-  // 5. Colonnade of Obsidian Monoliths along the corridor (centered y = 4.0, height 16)
+  // 6. Colonnade of Obsidian Monoliths along the corridor (centered y = 4.0, height 16)
   const monolithCount = 10;
   const monolithGeo = new THREE.BoxGeometry(1.5, 16, 1.5);
   geometries.push(monolithGeo);
@@ -154,7 +195,6 @@ export function createPortalMonoliths() {
     column.rotation.y = side * 0.10;
     group.add(column);
 
-    // Vertical glowing neon strip facing inward toward the corridor
     const strip = new THREE.Mesh(neonStripGeo, emberNeonMat);
     strip.position.set(xPos - side * 0.76, yPos, zPos);
     group.add(strip);
@@ -162,7 +202,7 @@ export function createPortalMonoliths() {
     monoliths.push({ column, strip, initialY: yPos, phase: i * 0.65 });
   }
 
-  // 6. Glowing Red Cubes (resting on the floor and slightly tilted around the corridor)
+  // 7. Glowing Red Cubes (resting on the floor and tilted around the corridor)
   const cubeConfigs = [
     { pos: [8.2, -3.2, -44], rot: [0.35, 0.55, 0.2], size: 1.5 },
     { pos: [6.8, -2.4, -60], rot: [-0.25, 0.45, -0.35], size: 1.3 },
@@ -194,6 +234,13 @@ export function createPortalMonoliths() {
         ring.inner.rotation.z = elapsed * ring.speed;
         ring.outer.rotation.z = -elapsed * (ring.speed * 0.5);
       });
+
+      // Animate Section 04 Neural Network Lattice
+      latticeGroup.rotation.y = elapsed * 0.35;
+      latticeGroup.rotation.x = elapsed * 0.2;
+      latticeInnerMesh.rotation.y = -elapsed * 0.6;
+      const latticeScale = 1 + Math.sin(elapsed * 2.0) * 0.08;
+      latticeInnerMesh.scale.set(latticeScale, latticeScale, latticeScale);
 
       // Pulse and spin core crystal and wireframe cages
       coreGem.rotation.y = elapsed * 0.8;

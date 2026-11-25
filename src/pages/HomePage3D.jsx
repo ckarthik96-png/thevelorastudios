@@ -30,16 +30,24 @@ export default function HomePage3D() {
 
   // Programmatic scroll to section
   const handleNavigateToSection = useCallback((index) => {
+    setCurrentSectionIndex(index);
+    const targetProgress = index / (EXPERIENCE_SECTIONS.length - 1);
+    setScrollProgress(targetProgress);
+
+    if (typeof window !== 'undefined' && window.__sceneManager) {
+      window.__sceneManager.setScrollProgress(targetProgress);
+    }
+
     const track = document.getElementById('experience-scroll-track');
-    if (!track) return;
-
-    const trackHeight = track.scrollHeight - window.innerHeight;
-    const targetScrollY = (index / (EXPERIENCE_SECTIONS.length - 1)) * trackHeight;
-
-    window.scrollTo({
-      top: targetScrollY,
-      behavior: 'smooth'
-    });
+    if (track) {
+      const trackHeight = track.scrollHeight - window.innerHeight;
+      const targetScrollY = targetProgress * trackHeight;
+      if (typeof window !== 'undefined' && window.__lenis) {
+        window.__lenis.scrollTo(targetScrollY, { immediate: false, duration: 1.2 });
+      } else {
+        window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+      }
+    }
   }, []);
 
   return (

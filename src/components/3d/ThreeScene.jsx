@@ -43,6 +43,16 @@ export default function ThreeScene({ onSceneReady, onScrollProgress, onSectionCh
       if (onSceneReady) onSceneReady();
     });
 
+    // Expose references globally for smooth coordination
+    window.__lenis = lenis;
+    window.__sceneManager = sceneManager;
+
+    // Listen to native window scroll as fallback
+    const handleNativeScroll = () => {
+      ScrollTrigger.update();
+    };
+    window.addEventListener('scroll', handleNativeScroll, { passive: true });
+
     // 3. GSAP Context & ScrollTrigger Synchronization
     const ctx = gsap.context(() => {
       // Pin and track the full scroll container height

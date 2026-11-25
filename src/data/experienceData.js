@@ -2,89 +2,99 @@ export const EXPERIENCE_SECTIONS = [
   {
     id: "hero",
     number: "01",
-    telemetry: "STUDIO PROTOCOL // 01 · DIMENSION NEXUS",
-    headline: "Where Cinematic Vision Meets Spatial Intelligence.",
+    telemetry: "// 01.05 // GENESIS NEXUS",
+    headlineLine1: "CINEMATIC VISION",
+    headlineLine2: "SPATIAL REALITY",
+    headline: "Cinematic Vision Meets Spatial Reality.",
+    align: "left",
     description: "The Velora Studios fuses high-production brand storytelling, procedural VFX, and cutting-edge AI creative pipelines. Journey through our interactive visual dimension.",
     metrics: [
       { label: "VFX RESOLUTION", value: "8K SPATIAL" },
-      { label: "PIPELINE", value: "AI + CINEMA" },
-      { label: "GLOBAL MARKETS", value: "DUBAI · SAUDI · TORONTO · BLR" }
+      { label: "PIPELINE", value: "AI + CINEMA" }
     ],
-    primaryAction: { label: "Initialize Journey", target: "topology" },
-    secondaryAction: { label: "Book Studio Session", modal: true }
+    primaryAction: { label: "EXPLORE DIMENSION →", target: "topology" },
+    secondaryAction: { label: "BOOK STUDIO SESSION", modal: true }
   },
   {
     id: "topology",
     number: "02",
-    telemetry: "SYSTEM ARCHITECTURE // 02 · MODULAR VFX FORMATIONS",
+    telemetry: "// 02.05 // VOXEL TOPOLOGY",
+    headlineLine1: "PROCEDURAL",
+    headlineLine2: "FORMATIONS",
     headline: "Procedural Formations Engineered for Impact.",
+    align: "right",
     description: "Every frame is sculpted from mathematical harmony. We build instanced volumetric scenes, bespoke motion identities, and dynamic CGI environments that command audience attention.",
     metrics: [
       { label: "INSTANCED ASSETS", value: "1,200+ NODES" },
-      { label: "RENDER ENGINE", value: "GPU ACCELERATED" },
       { label: "FRAME CADENCE", value: "60 FPS SMOOTH" }
     ],
-    primaryAction: { label: "Traverse Pipelines", target: "technology" },
-    secondaryAction: { label: "Explore Capabilities", modal: true }
+    primaryAction: { label: "TRAVERSE PIPELINES →", target: "technology" },
+    secondaryAction: { label: "EXPLORE CAPABILITIES", modal: true }
   },
   {
     id: "technology",
     number: "03",
-    telemetry: "NEURAL ENGINE // 03 · PULSATING DATA CONDUITS",
+    telemetry: "// 03.05 // NEURAL SYNTHESIS",
+    headlineLine1: "NEURAL VIDEO",
+    headlineLine2: "GENERATION",
     headline: "Neural Video Generation & High-Speed Synthesis.",
+    align: "left",
     description: "Accelerate campaign cycles from weeks to days. Our hybrid AI generation engine bridges photorealistic footage, complex 3D simulations, and dynamic soundscapes seamlessly.",
     metrics: [
       { label: "SYNTHESIS LATENCY", value: "SUB-SECOND" },
-      { label: "MODEL ARCHITECTURE", value: "MULTIMODAL" },
       { label: "COLOR FIDELITY", value: "ACES FILMIC" }
     ],
-    primaryAction: { label: "Inspect Portals", target: "utility" },
-    secondaryAction: { label: "Request Technical Brief", modal: true }
+    primaryAction: { label: "INSPECT ARCHITECTURE →", target: "utility" },
+    secondaryAction: { label: "REQUEST TECHNICAL BRIEF", modal: true }
   },
   {
     id: "utility",
     number: "04",
-    telemetry: "GLOBAL DELIVERY // 04 · ARCHITECTURAL MONOLITHS",
+    telemetry: "// 04.05 // BROADCAST COMPUTE",
+    headlineLine1: "GLOBAL SCALE",
+    headlineLine2: "DISTRIBUTION",
     headline: "Global Broadcast Scale & Campaign Distribution.",
+    align: "right",
     description: "From luxury brand films and tech product reveals to viral social media franchises, our content scales across international streaming platforms, social ecosystems, and stadium screens.",
     metrics: [
       { label: "AUDIENCE REACH", value: "25M+ VIEWS" },
-      { label: "CLIENT RETENTION", value: "98.4%" },
-      { label: "ON-TIME DELIVERY", value: "100%" }
+      { label: "CLIENT RETENTION", value: "98.4%" }
     ],
-    primaryAction: { label: "Launch Portal", target: "launch" },
-    secondaryAction: { label: "Review Case Studies", modal: true }
+    primaryAction: { label: "LAUNCH PORTAL →", target: "launch" },
+    secondaryAction: { label: "REVIEW CASE STUDIES", modal: true }
   },
   {
     id: "launch",
     number: "05",
-    telemetry: "TRANSMISSION READY // 05 · PRODUCTION LAUNCH",
+    telemetry: "// 05.05 // HORIZON TERMINAL",
+    headlineLine1: "OWN THE",
+    headlineLine2: "DIMENSION",
     headline: "Your Vision. Our Dimension. Ready to Film?",
-    description: "Partner with our directors, VFX artists, and AI engineers to craft your brand's next definitive visual masterpiece. Step through the portal.",
+    align: "center",
+    description: "Partner with our directors, VFX artists, and AI engineers to craft your brand's next definitive visual masterpiece. Enter the grid and build without ceilings.",
     metrics: [
       { label: "STUDIO STATUS", value: "BRIEFS OPEN" },
-      { label: "LOCATION", value: "GLOBAL HYBRID" },
       { label: "TURNAROUND", value: "RAPID DEPLOY" }
     ],
-    primaryAction: { label: "Start a Project", modal: true },
-    secondaryAction: { label: "Schedule Studio Call", modal: true }
+    primaryAction: { label: "START A PROJECT ↗", modal: true },
+    secondaryAction: { label: "REPLAY JOURNEY ↺", replay: true }
   }
 ];
 
 export const CAMERA_SPLINE_CONFIG = {
-  // 5 key waypoint nodes along the flight path
+  // 5 key waypoint nodes along the flight path coordinating with alternating card placements
   positions: [
-    [0, 14, 45],     // Hero: High vantage point overlooking the glowing nexus
-    [-18, 9, 24],    // Topology: Angled close sweep past voxel formations
-    [14, 5, -5],     // Technology: Inside the conduit ribbon tunnel
-    [-6, 6, -18],    // Utility: Ascending past architectural monoliths
-    [0, 3.8, -32]    // Launch: Ground-level cinematic view of portal arches and monolith corridor
+    [8, 12, 42],      // Sec 01 Hero: High vantage framing portal and voxels to the right (Card Left)
+    [16, 7, 20],      // Sec 02 Topology: Camera on the right looking left at voxel cluster (Card Right)
+    [-14, 5, 2],      // Sec 03 Technology: Camera on the left entering conduit ribbon tunnel (Card Left)
+    [14, 8, -20],     // Sec 04 Utility: Camera on the right looking at central crystalline neural lattice (Card Right)
+    [0, 3.8, -32]     // Sec 05 Launch: Symmetrical corridor framing concentric arches and vanishing core (Card Center)
   ],
   lookAts: [
-    [0, 4, 15],      // Looking at the central nexus
-    [-6, 6, 8],      // Looking at the voxel cluster
-    [4, 4, -18],     // Looking along the conduit curve
-    [0, 4, -45],     // Looking toward the glowing monolith arches
-    [0, 3.8, -90]    // Looking straight through the concentric portal rings into the core
+    [-2, 3, 10],      // Sec 01: Looking slightly down and left towards central nexus
+    [-10, 6, 16],     // Sec 02: Looking across at voxel formations
+    [6, 4, -14],      // Sec 03: Looking along the conduit curve into the tunnel
+    [-4, 7, -28],     // Sec 04: Looking up at crystalline neural lattice
+    [0, 3.8, -90]     // Sec 05: Looking straight through the concentric portal arches into the core
   ]
 };

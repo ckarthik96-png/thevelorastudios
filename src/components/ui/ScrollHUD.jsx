@@ -8,6 +8,9 @@ export default function ScrollHUD({ currentSectionIndex, scrollProgress, onNavig
   const currentNum = (currentSectionIndex + 1).toString().padStart(2, '0');
   const progressPercent = Math.round(scrollProgress * 100);
 
+  const telemetryParts = currentSec.telemetry ? currentSec.telemetry.split('//').map(s => s.trim()).filter(Boolean) : [];
+  const telemetryTitle = telemetryParts[telemetryParts.length - 1] || currentSec.telemetry || '';
+
   return (
     <div className="scroll-hud-container" aria-hidden="true">
       {/* Bottom-Left Section Telemetry & Progress */}
@@ -25,7 +28,7 @@ export default function ScrollHUD({ currentSectionIndex, scrollProgress, onNavig
         </div>
         <div className="hud-status font-mono">
           <span className="hud-status-dot" />
-          <span className="hud-status-text">{currentSec.telemetry.split('//')[0].trim()}</span>
+          <span className="hud-status-text">{telemetryTitle}</span>
         </div>
       </div>
 

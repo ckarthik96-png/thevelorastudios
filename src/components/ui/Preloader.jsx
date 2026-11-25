@@ -8,9 +8,9 @@ export default function Preloader({ isSceneReady, onLoaded }) {
   useEffect(() => {
     let current = 0;
     const interval = setInterval(() => {
-      // Accelerate toward 100% when isSceneReady is true
-      const step = isSceneReady ? 4 : 2;
-      const targetMax = isSceneReady ? 100 : 85;
+      // Smooth progress curve accelerating as scene loads
+      const step = isSceneReady ? 4 : (current < 70 ? 2 : 1);
+      const targetMax = isSceneReady ? 100 : 90;
 
       if (current < targetMax) {
         current = Math.min(targetMax, current + step);
@@ -22,14 +22,21 @@ export default function Preloader({ isSceneReady, onLoaded }) {
         setTimeout(() => {
           setIsDone(true);
           if (onLoaded) onLoaded();
-        }, 400);
+        }, 450);
       }
-    }, 30);
+    }, 28);
 
     return () => clearInterval(interval);
   }, [isSceneReady, onLoaded]);
 
   if (isDone) return null;
+
+  // Dynamic status text matching video preloader
+  const statusText = percent < 45
+    ? 'INITIALIZING SPATIAL ENGINE'
+    : percent < 90
+      ? 'SYNCHRONIZING CAMERA SPLINE'
+      : 'SYSTEM INITIALIZED';
 
   return (
     <aside
@@ -37,16 +44,19 @@ export default function Preloader({ isSceneReady, onLoaded }) {
       aria-label="Scene loading progress"
       aria-live="polite"
     >
-      <div className="preloader-glass-card">
+      <div className="preloader-container">
+        {/* Brand Emblem */}
         <div className="preloader-logo-wrap">
           <BrandLogo theme="dark" size="default" />
         </div>
 
-        <div className="preloader-telemetry font-mono">
-          <span>INITIALIZING 3D SPATIAL DIMENSION</span>
-          <span className="preloader-dots">···</span>
+        {/* Large Numeric Percentage Counter */}
+        <div className="preloader-big-counter font-mono">
+          <span className="counter-digits">{percent.toString().padStart(3, '0')}</span>
+          <span className="counter-pct">%</span>
         </div>
 
+        {/* Sleek Progress Track */}
         <div className="preloader-progress-track">
           <div
             className="preloader-progress-fill"
@@ -54,9 +64,9 @@ export default function Preloader({ isSceneReady, onLoaded }) {
           />
         </div>
 
-        <div className="preloader-footer font-mono">
-          <span className="preloader-counter">{percent.toString().padStart(3, '0')}%</span>
-          <span className="preloader-subtext">GPU SHADERS &amp; SPLINES COMPILED</span>
+        {/* Monospace Subtitle Status */}
+        <div className="preloader-status-text font-mono">
+          <span>{statusText}</span>
         </div>
       </div>
     </aside>
