@@ -14,9 +14,9 @@ export function createPortalMonoliths() {
   const outerTorusGeo = new THREE.TorusGeometry(8.5, 0.45, 16, 64);
   geometries.push(outerTorusGeo);
   const outerTorusMat = new THREE.MeshStandardMaterial({
-    color: 0xD1D9E6,
-    roughness: 0.20,
-    metalness: 0.70
+    color: 0x9CB0C4,
+    roughness: 0.12,
+    metalness: 0.90
   });
   materials.push(outerTorusMat);
   const outerTorus = new THREE.Mesh(outerTorusGeo, outerTorusMat);
@@ -28,10 +28,10 @@ export function createPortalMonoliths() {
   geometries.push(innerRingGeo);
   const blueGlowMat = new THREE.MeshStandardMaterial({
     color: 0x315F9D,
-    emissive: 0x224878,
-    emissiveIntensity: 1.8,
-    roughness: 0.1,
-    metalness: 0.85
+    emissive: 0x315F9D,
+    emissiveIntensity: 2.5,
+    roughness: 0.08,
+    metalness: 0.90
   });
   materials.push(blueGlowMat);
   const innerRing = new THREE.Mesh(innerRingGeo, blueGlowMat);
@@ -44,22 +44,22 @@ export function createPortalMonoliths() {
   const orbitRingMat = new THREE.MeshStandardMaterial({
     color: 0x345C7A,
     emissive: 0x345C7A,
-    emissiveIntensity: 1.6,
-    roughness: 0.1,
-    metalness: 0.85
+    emissiveIntensity: 2.2,
+    roughness: 0.08,
+    metalness: 0.90
   });
   materials.push(orbitRingMat);
   const orbitRing1 = new THREE.Mesh(orbitRingGeo1, orbitRingMat);
   orbitRing1.position.copy(portalCenter);
   group.add(orbitRing1);
 
-  // Floating Core Gem inside Portal Center (Pure white core with blue luminescence)
+  // Floating Core Gem inside Portal Center (Pure white core with radiant blue luminescence)
   const coreGeo = new THREE.OctahedronGeometry(1.6, 0);
   geometries.push(coreGeo);
   const coreMat = new THREE.MeshStandardMaterial({
     color: 0xFFFFFF,
     emissive: 0x315F9D,
-    emissiveIntensity: 2.2,
+    emissiveIntensity: 3.2,
     roughness: 0.05,
     metalness: 0.95
   });
@@ -74,9 +74,9 @@ export function createPortalMonoliths() {
   geometries.push(monolithGeo);
 
   const navyMonolithMat = new THREE.MeshStandardMaterial({
-    color: 0x243443,
-    roughness: 0.25,
-    metalness: 0.50
+    color: 0x1E2B38,
+    roughness: 0.18,
+    metalness: 0.65
   });
   materials.push(navyMonolithMat);
 

@@ -11,10 +11,11 @@ export function createSceneManager(container, onReady) {
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
 
-  // 1. Scene & Atmospheric Fog - OpenJarvis Architectural Daylight
+  // 1. Scene & Atmospheric Fog - High-Depth Linear Architectural Atmosphere
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xF3F6FB);
-  scene.fog = new THREE.FogExp2(0xF3F6FB, 0.013);
+  // Linear fog keeps foreground & midground crystal clear while giving deep cinematic distance falloff
+  scene.fog = new THREE.Fog(0xF3F6FB, 30, 160);
 
   // 2. Camera Setup (FOV 48 for cinematic wide perspective)
   const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 350);
@@ -29,7 +30,7 @@ export function createSceneManager(container, onReady) {
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   // Append canvas to container
@@ -37,23 +38,23 @@ export function createSceneManager(container, onReady) {
   canvas.className = 'experience-webgl-canvas';
   container.appendChild(canvas);
 
-  // 4. Lighting Rig - OpenJarvis Architectural Illumination
-  // Bright clean ambient daylight
-  const ambientLight = new THREE.AmbientLight(0xE8EEF7, 1.8);
+  // 4. Lighting Rig - High-Contrast Architectural Chiaroscuro
+  // Restrained ambient light ensures shadows have deep, sculpted tone
+  const ambientLight = new THREE.AmbientLight(0xD8E2EE, 0.95);
   scene.add(ambientLight);
 
-  // Pure white directional key sun light
-  const keyLight = new THREE.DirectionalLight(0xFFFFFF, 2.2);
-  keyLight.position.set(25, 45, 25);
+  // Crisp directional key sun from top-right for strong dimensional highlights
+  const keyLight = new THREE.DirectionalLight(0xFFFFFF, 2.8);
+  keyLight.position.set(30, 50, 30);
   scene.add(keyLight);
 
-  // Holographic steel-blue directional fill light
-  const fillLight = new THREE.DirectionalLight(0x345C7A, 1.1);
-  fillLight.position.set(-25, -10, -30);
+  // OpenJarvis blue directional fill light for rich chromatic shadow tones
+  const fillLight = new THREE.DirectionalLight(0x315F9D, 1.25);
+  fillLight.position.set(-30, -15, -35);
   scene.add(fillLight);
 
-  // Camera-following dynamic OpenJarvis blue headlight
-  const cameraPointLight = new THREE.PointLight(0x315F9D, 1.8, 55, 1.2);
+  // Dynamic camera headlight for luminous close-range edge definition
+  const cameraPointLight = new THREE.PointLight(0x315F9D, 2.2, 60, 1.2);
   scene.add(cameraPointLight);
 
   // 5. Procedural Geometry Modules
