@@ -3,9 +3,9 @@ import * as THREE from 'three';
 const ParticleShader = {
   uniforms: {
     uTime: { value: 0 },
-    uColor1: { value: new THREE.Color(0xD4AF37) }, // Gold
-    uColor2: { value: new THREE.Color(0xFFF3C4) }, // Bright amber highlight
-    uColor3: { value: new THREE.Color(0x38BDF8) }  // Subtle cybernetic cyan spark
+    uColor1: { value: new THREE.Color(0xFF163D) }, // Crimson red
+    uColor2: { value: new THREE.Color(0xFF5722) }, // Fiery orange
+    uColor3: { value: new THREE.Color(0xFFA07A) }  // Warm coral
   },
   vertexShader: `
     uniform float uTime;
@@ -30,9 +30,12 @@ const ParticleShader = {
       // Size attenuation based on distance to camera
       gl_PointSize = aScale * (180.0 / -mvPosition.z);
 
-      // Color variation based on phase
+      // Color variation based on phase (Crimson to Fiery Orange to Warm Coral)
       float cMix = sin(aPhase + uTime * 0.2) * 0.5 + 0.5;
-      vColor = mix(vec3(0.83, 0.69, 0.22), vec3(1.0, 0.95, 0.77), cMix);
+      vec3 colCrimson = vec3(1.0, 0.086, 0.239);
+      vec3 colOrange = vec3(1.0, 0.341, 0.133);
+      vec3 colCoral = vec3(1.0, 0.627, 0.478);
+      vColor = mix(colCrimson, mix(colOrange, colCoral, sin(aPhase * 2.0) * 0.5 + 0.5), cMix);
 
       // Distance fade
       vAlpha = smoothstep(120.0, 20.0, -mvPosition.z) * smoothstep(2.0, 10.0, -mvPosition.z);
@@ -50,7 +53,7 @@ const ParticleShader = {
 
       // Radiant radial core
       float intensity = pow(1.0 - (dist * 2.0), 2.0);
-      gl_FragColor = vec4(vColor, intensity * vAlpha * 0.85);
+      gl_FragColor = vec4(vColor, intensity * vAlpha * 0.88);
     }
   `
 };
@@ -88,9 +91,9 @@ export function createParticleNebula() {
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
-      uColor1: { value: new THREE.Color(0xD4AF37) },
-      uColor2: { value: new THREE.Color(0xFFF3C4) },
-      uColor3: { value: new THREE.Color(0x38BDF8) }
+      uColor1: { value: new THREE.Color(0xFF163D) },
+      uColor2: { value: new THREE.Color(0xFF5722) },
+      uColor3: { value: new THREE.Color(0xFFA07A) }
     },
     vertexShader: ParticleShader.vertexShader,
     fragmentShader: ParticleShader.fragmentShader,

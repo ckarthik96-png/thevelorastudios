@@ -64,13 +64,13 @@ export function createComposerPipeline(renderer, scene, camera, width, height) {
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
 
-  // 2. Selective Unreal Bloom Pass (calibrated threshold so only gold emissives glow)
+  // 2. Selective Unreal Bloom Pass (calibrated for dramatic crimson & orange emissives)
   const bloomResolution = new THREE.Vector2(width, height);
   const bloomPass = new UnrealBloomPass(
     bloomResolution,
-    1.15,  // strength
-    0.48,  // radius
-    0.72   // threshold (high threshold keeps dark metals crisp)
+    1.25,  // strength
+    0.50,  // radius
+    0.68   // threshold (keeps deep black shadows crisp while neon conduits bloom)
   );
   composer.addPass(bloomPass);
 

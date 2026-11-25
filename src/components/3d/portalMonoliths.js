@@ -14,44 +14,52 @@ export function createPortalMonoliths() {
   const outerTorusGeo = new THREE.TorusGeometry(8.5, 0.45, 16, 64);
   geometries.push(outerTorusGeo);
   const obsidianMat = new THREE.MeshStandardMaterial({
-    color: 0x111116,
+    color: 0x090406,
     roughness: 0.18,
-    metalness: 0.92
+    metalness: 0.94
   });
   materials.push(obsidianMat);
   const outerTorus = new THREE.Mesh(outerTorusGeo, obsidianMat);
   outerTorus.position.copy(portalCenter);
   group.add(outerTorus);
 
-  // Inner glowing golden energy ring
+  // Inner glowing crimson/orange energy ring
   const innerRingGeo = new THREE.TorusGeometry(7.2, 0.22, 16, 64);
   geometries.push(innerRingGeo);
-  const goldGlowMat = new THREE.MeshStandardMaterial({
-    color: 0xD4AF37,
-    emissive: 0xF5D061,
-    emissiveIntensity: 2.4,
-    roughness: 0.1,
+  const crimsonGlowMat = new THREE.MeshStandardMaterial({
+    color: 0xFF163D,
+    emissive: 0xFF3D00,
+    emissiveIntensity: 2.8,
+    roughness: 0.08,
     metalness: 0.95
   });
-  materials.push(goldGlowMat);
-  const innerRing = new THREE.Mesh(innerRingGeo, goldGlowMat);
+  materials.push(crimsonGlowMat);
+  const innerRing = new THREE.Mesh(innerRingGeo, crimsonGlowMat);
   innerRing.position.copy(portalCenter);
   group.add(innerRing);
 
   // Secondary segmented orbiting rings
   const orbitRingGeo1 = new THREE.TorusGeometry(9.8, 0.12, 12, 48);
   geometries.push(orbitRingGeo1);
-  const orbitRing1 = new THREE.Mesh(orbitRingGeo1, goldGlowMat);
+  const orbitRingMat = new THREE.MeshStandardMaterial({
+    color: 0xFF5722,
+    emissive: 0xFF5722,
+    emissiveIntensity: 2.5,
+    roughness: 0.1,
+    metalness: 0.95
+  });
+  materials.push(orbitRingMat);
+  const orbitRing1 = new THREE.Mesh(orbitRingGeo1, orbitRingMat);
   orbitRing1.position.copy(portalCenter);
   group.add(orbitRing1);
 
-  // Floating Core Gem inside Portal Center
+  // Floating Core Gem inside Portal Center (Fiery incandescent plasma)
   const coreGeo = new THREE.OctahedronGeometry(1.6, 0);
   geometries.push(coreGeo);
   const coreMat = new THREE.MeshStandardMaterial({
     color: 0xFFFFFF,
-    emissive: 0xFFE28A,
-    emissiveIntensity: 3.2,
+    emissive: 0xFF2200,
+    emissiveIntensity: 3.8,
     roughness: 0.05,
     metalness: 0.98
   });
@@ -82,8 +90,8 @@ export function createPortalMonoliths() {
     column.rotation.y = side * 0.15;
     group.add(column);
 
-    // Inner glowing vertical strip facing the center aisle
-    const strip = new THREE.Mesh(neonStripGeo, goldGlowMat);
+    // Inner glowing vertical strip facing the center aisle (crimson/orange neon)
+    const strip = new THREE.Mesh(neonStripGeo, crimsonGlowMat);
     strip.position.set(xPos - side * 0.72, yPos, zPos);
     group.add(strip);
 

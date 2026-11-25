@@ -4,9 +4,9 @@ import * as THREE from 'three';
 const RibbonShader = {
   uniforms: {
     uTime: { value: 0 },
-    uColorBase: { value: new THREE.Color(0x0a0a10) },
-    uColorGlow: { value: new THREE.Color(0xD4AF37) },
-    uColorHighlight: { value: new THREE.Color(0xFFF3C4) },
+    uColorBase: { value: new THREE.Color(0x0a0406) },
+    uColorGlow: { value: new THREE.Color(0xFF163D) },
+    uColorHighlight: { value: new THREE.Color(0xFF8A65) },
     uPulseSpeed: { value: 2.5 },
     uPulseFrequency: { value: 8.0 }
   },
@@ -104,9 +104,9 @@ export function createCircuitRibbons() {
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
-        uColorBase: { value: new THREE.Color(0x0c0c14) },
-        uColorGlow: { value: new THREE.Color(index % 2 === 0 ? 0xD4AF37 : 0xE6CA65) },
-        uColorHighlight: { value: new THREE.Color(0xFFFBEB) },
+        uColorBase: { value: new THREE.Color(0x0a0406) },
+        uColorGlow: { value: new THREE.Color(index % 2 === 0 ? 0xFF163D : 0xFF5722) },
+        uColorHighlight: { value: new THREE.Color(0xFFAB91) },
         uPulseSpeed: { value: 1.8 + index * 0.4 },
         uPulseFrequency: { value: 6.0 + index * 2.0 }
       },

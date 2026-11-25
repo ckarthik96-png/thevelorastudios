@@ -85,6 +85,6 @@ export const CAMERA_SPLINE_CONFIG = {
     [-6, 6, 8],      // Looking at the voxel cluster
     [4, 4, -18],     // Looking along the conduit curve
     [0, 10, -45],    // Looking up at the glowing monolith arches
-    [0, 8, -80]      // Looking straight into the golden infinity portal
+    [0, 8, -80]      // Looking straight into the crimson nexus portal
   ]
 };

@@ -70,7 +70,7 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
         <div className="experience-mobile-drawer" role="dialog" aria-modal="true">
           <div className="experience-mobile-drawer-inner">
             <div className="experience-mobile-header">
-              <span className="font-mono text-gold">3D SPATIAL NAVIGATION</span>
+              <span className="font-mono exp-accent-text">3D SPATIAL NAVIGATION</span>
               <button
                 type="button"
                 className="close-btn"

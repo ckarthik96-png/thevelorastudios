@@ -13,8 +13,8 @@ export function createSceneManager(container, onReady) {
 
   // 1. Scene & Atmospheric Fog
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x07070a);
-  scene.fog = new THREE.FogExp2(0x07070a, 0.016);
+  scene.background = new THREE.Color(0x080506);
+  scene.fog = new THREE.FogExp2(0x080506, 0.016);
 
   // 2. Camera Setup (FOV 48 for cinematic wide perspective)
   const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 350);
@@ -29,7 +29,7 @@ export function createSceneManager(container, onReady) {
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.18;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   // Append canvas to container
@@ -37,20 +37,20 @@ export function createSceneManager(container, onReady) {
   canvas.className = 'experience-webgl-canvas';
   container.appendChild(canvas);
 
-  // 4. Lighting Rig
-  const ambientLight = new THREE.AmbientLight(0x181824, 0.9);
+  // 4. Lighting Rig - Dramatic Red/Orange Cinematic Illumination
+  const ambientLight = new THREE.AmbientLight(0x180609, 1.2);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xF5D061, 2.2);
+  const keyLight = new THREE.DirectionalLight(0xFF5722, 2.5);
   keyLight.position.set(20, 35, 20);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0x38BDF8, 0.8);
+  const fillLight = new THREE.DirectionalLight(0x990F28, 1.2);
   fillLight.position.set(-25, -10, -30);
   scene.add(fillLight);
 
-  // Camera-following dynamic gold headlight
-  const cameraPointLight = new THREE.PointLight(0xD4AF37, 2.8, 45, 1.4);
+  // Camera-following dynamic crimson-orange headlight
+  const cameraPointLight = new THREE.PointLight(0xFF163D, 3.2, 50, 1.3);
   scene.add(cameraPointLight);
 
   // 5. Procedural Geometry Modules
