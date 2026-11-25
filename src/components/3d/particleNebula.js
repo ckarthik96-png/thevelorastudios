@@ -3,9 +3,9 @@ import * as THREE from 'three';
 const ParticleShader = {
   uniforms: {
     uTime: { value: 0 },
-    uColor1: { value: new THREE.Color(0x315F9D) }, // Primary OpenJarvis blue
-    uColor2: { value: new THREE.Color(0x345C7A) }, // Holographic steel blue
-    uColor3: { value: new THREE.Color(0x51725E) }  // Signal green
+    uColor1: { value: new THREE.Color(0xFF1744) }, // Crimson red
+    uColor2: { value: new THREE.Color(0xFF5722) }, // Fiery orange
+    uColor3: { value: new THREE.Color(0xFFA726) }  // Golden amber
   },
   vertexShader: `
     uniform float uTime;
@@ -30,12 +30,12 @@ const ParticleShader = {
       // Size attenuation based on distance to camera
       gl_PointSize = aScale * (180.0 / -mvPosition.z);
 
-      // Color variation across the OpenJarvis triad (Blue, Holographic, Signal Green)
+      // Color variation across crimson, fiery orange, and golden amber
       float cMix = sin(aPhase + uTime * 0.2) * 0.5 + 0.5;
-      vec3 colBlue = vec3(0.192, 0.373, 0.616); // #315F9D
-      vec3 colHolo = vec3(0.204, 0.361, 0.478); // #345C7A
-      vec3 colGreen = vec3(0.318, 0.447, 0.369); // #51725E
-      vColor = mix(colBlue, mix(colHolo, colGreen, sin(aPhase * 2.0) * 0.5 + 0.5), cMix);
+      vec3 colCrimson = vec3(1.0, 0.09, 0.26); // #FF1744
+      vec3 colOrange = vec3(1.0, 0.34, 0.13); // #FF5722
+      vec3 colGold = vec3(1.0, 0.65, 0.15); // #FFA726
+      vColor = mix(colCrimson, mix(colOrange, colGold, sin(aPhase * 2.0) * 0.5 + 0.5), cMix);
 
       // Distance fade
       vAlpha = smoothstep(120.0, 20.0, -mvPosition.z) * smoothstep(2.0, 10.0, -mvPosition.z);
@@ -53,7 +53,7 @@ const ParticleShader = {
 
       // Radiant radial core
       float intensity = pow(1.0 - (dist * 2.0), 2.0);
-      gl_FragColor = vec4(vColor, intensity * vAlpha * 0.88);
+      gl_FragColor = vec4(vColor, intensity * vAlpha * 0.9);
     }
   `
 };
@@ -91,15 +91,15 @@ export function createParticleNebula() {
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
-      uColor1: { value: new THREE.Color(0x315F9D) },
-      uColor2: { value: new THREE.Color(0x345C7A) },
-      uColor3: { value: new THREE.Color(0x51725E) }
+      uColor1: { value: new THREE.Color(0xFF1744) },
+      uColor2: { value: new THREE.Color(0xFF5722) },
+      uColor3: { value: new THREE.Color(0xFFA726) }
     },
     vertexShader: ParticleShader.vertexShader,
     fragmentShader: ParticleShader.fragmentShader,
     transparent: true,
     depthWrite: false,
-    blending: THREE.NormalBlending
+    blending: THREE.AdditiveBlending
   });
 
   const points = new THREE.Points(geometry, material);

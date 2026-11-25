@@ -5,9 +5,9 @@ const GridShader = {
     uTime: { value: 0 },
     uGridScale: { value: 2.2 },
     uLineWidth: { value: 0.05 },
-    uColorGrid: { value: new THREE.Color(0xE1E6EE) },
-    uColorPulse: { value: new THREE.Color(0x315F9D) },
-    uColorBg: { value: new THREE.Color(0xF3F6FB) },
+    uColorGrid: { value: new THREE.Color(0xC62828) },
+    uColorPulse: { value: new THREE.Color(0xFF6D00) },
+    uColorBg: { value: new THREE.Color(0x060204) },
     uFadeDistance: { value: 85.0 }
   },
   vertexShader: `
@@ -49,10 +49,11 @@ const GridShader = {
       float alpha = clamp(1.0 - (dist / uFadeDistance), 0.0, 1.0);
       alpha = pow(alpha, 1.8);
 
-      vec3 finalColor = mix(uColorBg, uColorGrid, gridVal * 0.85);
-      finalColor = mix(finalColor, uColorPulse, pulseWave * 0.75);
+      vec3 finalColor = mix(uColorBg, uColorGrid, gridVal * 0.75);
+      finalColor = mix(finalColor, uColorPulse, pulseWave * 0.85);
+      finalColor += uColorPulse * (gridVal * pulseWave * 1.6);
 
-      gl_FragColor = vec4(finalColor, alpha * (gridVal * 0.85 + pulseWave * 0.35));
+      gl_FragColor = vec4(finalColor, alpha * (gridVal * 0.9 + pulseWave * 0.45));
     }
   `
 };
@@ -70,16 +71,16 @@ export function createEnergyGrid() {
       uTime: { value: 0 },
       uGridScale: { value: 2.2 },
       uLineWidth: { value: 0.05 },
-      uColorGrid: { value: new THREE.Color(0xE1E6EE) },
-      uColorPulse: { value: new THREE.Color(0x315F9D) },
-      uColorBg: { value: new THREE.Color(0xF3F6FB) },
+      uColorGrid: { value: new THREE.Color(0xC62828) },
+      uColorPulse: { value: new THREE.Color(0xFF6D00) },
+      uColorBg: { value: new THREE.Color(0x060204) },
       uFadeDistance: { value: 85.0 }
     },
     vertexShader: GridShader.vertexShader,
     fragmentShader: GridShader.fragmentShader,
     transparent: true,
     depthWrite: false,
-    blending: THREE.NormalBlending
+    blending: THREE.AdditiveBlending
   });
 
   const mesh = new THREE.Mesh(geometry, material);

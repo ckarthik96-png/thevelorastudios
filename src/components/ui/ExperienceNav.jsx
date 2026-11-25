@@ -14,7 +14,7 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
         {/* Brand Logo */}
         <div className="experience-nav-left">
           <Link to="/" className="experience-nav-logo" title="Return to Velora Studios Home">
-            <BrandLogo theme="light" size="default" />
+            <BrandLogo theme="dark" size="default" />
           </Link>
           <div className="experience-nav-tracker font-mono">
             <span className="tracker-dot" />

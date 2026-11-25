@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 
-// Custom GLSL Shader for pulsating energy ribbons along tubes
+// Custom GLSL Shader for pulsating energy ribbons and floor conduits
 const RibbonShader = {
   uniforms: {
     uTime: { value: 0 },
-    uColorBase: { value: new THREE.Color(0xD9E2EC) },
-    uColorGlow: { value: new THREE.Color(0x315F9D) },
-    uColorHighlight: { value: new THREE.Color(0x345C7A) },
+    uColorBase: { value: new THREE.Color(0x18050A) },
+    uColorGlow: { value: new THREE.Color(0xFF5722) },
+    uColorHighlight: { value: new THREE.Color(0xFFE082) },
     uPulseSpeed: { value: 2.2 },
     uPulseFrequency: { value: 8.0 }
   },
@@ -36,9 +36,9 @@ const RibbonShader = {
     varying vec3 vViewPosition;
 
     void main() {
-      // Traveling pulse along the tube's length (vUv.x or vUv.y)
+      // Traveling pulse along the tube length
       float pulse = fract(vUv.x * uPulseFrequency - uTime * uPulseSpeed);
-      float sharpPulse = pow(pulse, 12.0) * 2.2;
+      float sharpPulse = pow(pulse, 12.0) * 2.0;
       float softGlow = sin(vUv.x * uPulseFrequency * 2.0 - uTime * uPulseSpeed * 0.8) * 0.5 + 0.5;
 
       // Fresnel rim lighting
@@ -46,10 +46,10 @@ const RibbonShader = {
       vec3 viewDir = normalize(vViewPosition);
       float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 3.0);
 
-      // Blend base obsidian with glowing gold pulses
+      // Blend base obsidian with glowing crimson and ember pulses
       vec3 color = mix(uColorBase, uColorGlow, sharpPulse + softGlow * 0.35);
-      color = mix(color, uColorHighlight, sharpPulse * 0.75);
-      color += uColorGlow * (fresnel * 1.4);
+      color = mix(color, uColorHighlight, sharpPulse * 0.8);
+      color += uColorGlow * (fresnel * 1.5);
 
       gl_FragColor = vec4(color, 1.0);
     }
@@ -63,52 +63,100 @@ export function createCircuitRibbons() {
   const geometries = [];
   const materials = [];
 
-  // Generate 4 intertwining spline curves for the conduit tubes
-  const curves = [
+  // 1. Aerial spline curves confined strictly to Section 3 (z = 25 to z = -14)
+  // Keeps Section 4 and Section 5 camera view completely unobstructed
+  const aerialCurves = [
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(25, -2, 20),
+      new THREE.Vector3(24, -1, 22),
       new THREE.Vector3(18, 6, 8),
-      new THREE.Vector3(12, 4, -8),
-      new THREE.Vector3(5, 7, -24),
-      new THREE.Vector3(-2, 3, -40)
+      new THREE.Vector3(14, 4, -4),
+      new THREE.Vector3(8, 5, -14)
     ]),
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(28, 4, 18),
+      new THREE.Vector3(26, 4, 18),
       new THREE.Vector3(15, 2, 6),
-      new THREE.Vector3(14, 8, -6),
-      new THREE.Vector3(3, 4, -22),
-      new THREE.Vector3(1, 6, -38)
+      new THREE.Vector3(12, 7, -5),
+      new THREE.Vector3(6, 3, -16)
     ]),
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(22, 10, 22),
-      new THREE.Vector3(12, 7, 4),
-      new THREE.Vector3(10, 2, -10),
-      new THREE.Vector3(-4, 5, -26),
-      new THREE.Vector3(-6, 2, -42)
+      new THREE.Vector3(20, 9, 20),
+      new THREE.Vector3(13, 6, 4),
+      new THREE.Vector3(10, 2, -7),
+      new THREE.Vector3(4, 4, -15)
     ]),
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(20, -1, 15),
-      new THREE.Vector3(16, 5, -2),
-      new THREE.Vector3(8, 6, -14),
-      new THREE.Vector3(0, 3, -30),
-      new THREE.Vector3(-8, 5, -45)
+      new THREE.Vector3(18, -1, 15),
+      new THREE.Vector3(15, 5, -1),
+      new THREE.Vector3(7, 5, -10),
+      new THREE.Vector3(2, 2, -16)
     ])
   ];
 
-  curves.forEach((curve, index) => {
-    // Generate smooth tube geometry
-    const tubeGeo = new THREE.TubeGeometry(curve, 160, 0.22 + (index % 2) * 0.1, 12, false);
+  // 2. Floor Laser Traces (flat on the floor y = -3.95, razor thin radius 0.055)
+  // Sweeping toward the portal horizon
+  const floorCurves = [
+    // Bright fiery orange conduit swooping from right foreground to center portal
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(12, -3.95, -34),
+      new THREE.Vector3(7, -3.95, -48),
+      new THREE.Vector3(3.5, -3.95, -62),
+      new THREE.Vector3(1.2, -3.95, -76),
+      new THREE.Vector3(0.2, -3.95, -88)
+    ]),
+    // Rich crimson conduit curving parallel alongside it
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(8, -3.95, -34),
+      new THREE.Vector3(4.5, -3.95, -50),
+      new THREE.Vector3(1.8, -3.95, -65),
+      new THREE.Vector3(0.5, -3.95, -78),
+      new THREE.Vector3(0.0, -3.95, -88)
+    ]),
+    // Secondary fiery orange conduit from left side
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-9, -3.95, -34),
+      new THREE.Vector3(-5, -3.95, -50),
+      new THREE.Vector3(-2, -3.95, -65),
+      new THREE.Vector3(-0.6, -3.95, -78),
+      new THREE.Vector3(-0.1, -3.95, -88)
+    ])
+  ];
+
+  // Aerial meshes
+  aerialCurves.forEach((curve, index) => {
+    const tubeGeo = new THREE.TubeGeometry(curve, 100, 0.22 + (index % 2) * 0.08, 12, false);
     geometries.push(tubeGeo);
 
-    // Create shader material clone with slightly distinct pulse speeds
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
-        uColorBase: { value: new THREE.Color(0x0a0406) },
-        uColorGlow: { value: new THREE.Color(index % 2 === 0 ? 0xFF163D : 0xFF5722) },
-        uColorHighlight: { value: new THREE.Color(0xFFAB91) },
-        uPulseSpeed: { value: 1.8 + index * 0.4 },
-        uPulseFrequency: { value: 6.0 + index * 2.0 }
+        uColorBase: { value: new THREE.Color(0x18050A) },
+        uColorGlow: { value: new THREE.Color(index % 2 === 0 ? 0xFF5722 : 0xFF1744) },
+        uColorHighlight: { value: new THREE.Color(0xFFE082) },
+        uPulseSpeed: { value: 1.8 + index * 0.3 },
+        uPulseFrequency: { value: 6.0 + index * 1.5 }
+      },
+      vertexShader: RibbonShader.vertexShader,
+      fragmentShader: RibbonShader.fragmentShader
+    });
+    materials.push(mat);
+
+    const mesh = new THREE.Mesh(tubeGeo, mat);
+    group.add(mesh);
+  });
+
+  // Floor laser meshes (razor thin so they don't block geometry)
+  floorCurves.forEach((curve, index) => {
+    const tubeGeo = new THREE.TubeGeometry(curve, 100, 0.065, 8, false);
+    geometries.push(tubeGeo);
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColorBase: { value: new THREE.Color(0x20070C) },
+        uColorGlow: { value: new THREE.Color(index % 2 === 0 ? 0xFF5722 : 0xFF1744) },
+        uColorHighlight: { value: new THREE.Color(0xFFD54F) },
+        uPulseSpeed: { value: 2.2 + index * 0.3 },
+        uPulseFrequency: { value: 4.5 + index * 1.2 }
       },
       vertexShader: RibbonShader.vertexShader,
       fragmentShader: RibbonShader.fragmentShader

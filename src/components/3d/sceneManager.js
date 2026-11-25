@@ -11,11 +11,10 @@ export function createSceneManager(container, onReady) {
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
 
-  // 1. Scene & Atmospheric Fog - High-Depth Linear Architectural Atmosphere
+  // 1. Scene & Atmospheric Fog - Deep Crimson & Ember Cinematic Environment
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xF3F6FB);
-  // Linear fog keeps foreground & midground crystal clear while giving deep cinematic distance falloff
-  scene.fog = new THREE.Fog(0xF3F6FB, 30, 160);
+  scene.background = new THREE.Color(0x060204);
+  scene.fog = new THREE.FogExp2(0x0A0306, 0.016);
 
   // 2. Camera Setup (FOV 48 for cinematic wide perspective)
   const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 350);
@@ -30,7 +29,7 @@ export function createSceneManager(container, onReady) {
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.18;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   // Append canvas to container
@@ -38,23 +37,23 @@ export function createSceneManager(container, onReady) {
   canvas.className = 'experience-webgl-canvas';
   container.appendChild(canvas);
 
-  // 4. Lighting Rig - High-Contrast Architectural Chiaroscuro
-  // Restrained ambient light ensures shadows have deep, sculpted tone
-  const ambientLight = new THREE.AmbientLight(0xD8E2EE, 0.95);
+  // 4. Lighting Rig - High-Drama Crimson & Ember Illumination
+  // Ambient fill with subtle dark burgundy undertone
+  const ambientLight = new THREE.AmbientLight(0x180509, 1.2);
   scene.add(ambientLight);
 
-  // Crisp directional key sun from top-right for strong dimensional highlights
-  const keyLight = new THREE.DirectionalLight(0xFFFFFF, 2.8);
-  keyLight.position.set(30, 50, 30);
+  // Fiery orange directional key sun from top-right
+  const keyLight = new THREE.DirectionalLight(0xFF6D00, 3.2);
+  keyLight.position.set(25, 42, 22);
   scene.add(keyLight);
 
-  // OpenJarvis blue directional fill light for rich chromatic shadow tones
-  const fillLight = new THREE.DirectionalLight(0x315F9D, 1.25);
-  fillLight.position.set(-30, -15, -35);
+  // Rich crimson directional fill light from opposing angle
+  const fillLight = new THREE.DirectionalLight(0xA8071A, 1.6);
+  fillLight.position.set(-28, -12, -32);
   scene.add(fillLight);
 
-  // Dynamic camera headlight for luminous close-range edge definition
-  const cameraPointLight = new THREE.PointLight(0x315F9D, 2.2, 60, 1.2);
+  // Dynamic camera headlight: intense fiery ember point light
+  const cameraPointLight = new THREE.PointLight(0xFF3D00, 3.6, 55, 1.3);
   scene.add(cameraPointLight);
 
   // 5. Procedural Geometry Modules

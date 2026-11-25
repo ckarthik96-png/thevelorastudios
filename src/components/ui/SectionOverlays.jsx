@@ -19,13 +19,34 @@ export default function SectionOverlays({ currentSectionIndex, onOpenModal, onNa
               <div className="experience-glass-card">
                 {/* Monospace Telemetry Strip */}
                 <div className="sec-telemetry-badge font-mono">
-                  <Terminal size={14} className="sec-badge-icon" />
+                  <span className="sec-badge-prompt">&gt;</span>
                   <span>{sec.telemetry}</span>
                 </div>
 
-                {/* Main Headline */}
+                {/* Main Headline with Accent Highlighting */}
                 <h2 className="sec-headline font-serif">
-                  {sec.headline}
+                  {(() => {
+                    const headline = sec.headline;
+                    const accentPhrases = [
+                      'Ready to Film?',
+                      'Meets Spatial Intelligence.',
+                      'Engineered for Impact.',
+                      'High-Speed Synthesis.',
+                      'Campaign Distribution.'
+                    ];
+                    for (const phrase of accentPhrases) {
+                      if (headline.includes(phrase)) {
+                        const [before] = headline.split(phrase);
+                        return (
+                          <>
+                            {before}
+                            <span className="sec-headline-accent">{phrase}</span>
+                          </>
+                        );
+                      }
+                    }
+                    return headline;
+                  })()}
                 </h2>
 
                 {/* Descriptive Copy */}

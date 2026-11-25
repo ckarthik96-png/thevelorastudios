@@ -39,7 +39,7 @@ export default function Preloader({ isSceneReady, onLoaded }) {
     >
       <div className="preloader-glass-card">
         <div className="preloader-logo-wrap">
-          <BrandLogo theme="light" size="default" />
+          <BrandLogo theme="dark" size="default" />
         </div>
 
         <div className="preloader-telemetry font-mono">
