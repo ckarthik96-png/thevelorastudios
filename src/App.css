@@ -4496,3 +4496,25 @@ main {
   color: var(--text-muted);
 }
 
+
+
+/* 3D Spatial Experience Button on Hero */
+.hero-3d-experience-btn {
+  background: rgba(212, 175, 55, 0.16) !important;
+  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+  color: #F5D061 !important;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.hero-3d-experience-btn:hover {
+  background: rgba(212, 175, 55, 0.28) !important;
+  border-color: #F5D061 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.45);
+}

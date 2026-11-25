@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, MapPin, Check } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, MapPin, Check, Sparkles } from 'lucide-react';
 import { STUDIO_CONFIG, ABOUT_STUDIO } from '../data/studioData';
 import SEO from '../components/SEO';
 import BrandLogo from '../components/BrandLogo';
@@ -82,6 +82,10 @@ export default function HomePage() {
               <span>Explore Our Work</span>
               <ArrowUpRight size={16} />
             </a>
+            <Link to="/3d" className="btn hero-3d-experience-btn" title="Launch Interactive 3D Spatial Experience">
+              <Sparkles size={16} />
+              <span>3D Dimension</span>
+            </Link>
           </div>
 
           {/* Location Line */}

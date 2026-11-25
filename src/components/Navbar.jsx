@@ -38,6 +38,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', path: '/' },
+    { name: '3D Spatial', path: '/3d' },
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Our Work', path: '/work' },

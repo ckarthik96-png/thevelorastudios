@@ -1,0 +1,191 @@
+import * as THREE from 'three';
+import { createCameraRig } from './cameraRig';
+import { createComposerPipeline } from './composerPipeline';
+import { createVoxelFormations } from './voxelFormations';
+import { createCircuitRibbons } from './circuitRibbons';
+import { createPortalMonoliths } from './portalMonoliths';
+import { createEnergyGrid } from './energyGrid';
+import { createParticleNebula } from './particleNebula';
+
+export function createSceneManager(container, onReady) {
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  // 1. Scene & Atmospheric Fog
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x07070a);
+  scene.fog = new THREE.FogExp2(0x07070a, 0.016);
+
+  // 2. Camera Setup (FOV 48 for cinematic wide perspective)
+  const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 350);
+
+  // 3. WebGL Renderer
+  const renderer = new THREE.WebGLRenderer({
+    powerPreference: 'high-performance',
+    antialias: false,
+    stencil: false,
+    depth: true
+  });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  // Append canvas to container
+  const canvas = renderer.domElement;
+  canvas.className = 'experience-webgl-canvas';
+  container.appendChild(canvas);
+
+  // 4. Lighting Rig
+  const ambientLight = new THREE.AmbientLight(0x181824, 0.9);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xF5D061, 2.2);
+  keyLight.position.set(20, 35, 20);
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0x38BDF8, 0.8);
+  fillLight.position.set(-25, -10, -30);
+  scene.add(fillLight);
+
+  // Camera-following dynamic gold headlight
+  const cameraPointLight = new THREE.PointLight(0xD4AF37, 2.8, 45, 1.4);
+  scene.add(cameraPointLight);
+
+  // 5. Procedural Geometry Modules
+  const voxels = createVoxelFormations();
+  scene.add(voxels.group);
+
+  const ribbons = createCircuitRibbons();
+  scene.add(ribbons.group);
+
+  const monoliths = createPortalMonoliths();
+  scene.add(monoliths.group);
+
+  const grid = createEnergyGrid();
+  scene.add(grid.group);
+
+  const nebula = createParticleNebula();
+  scene.add(nebula.group);
+
+  // 6. Camera Rig & Post-Processing Pipeline
+  const cameraRig = createCameraRig(camera);
+  const composerPipeline = createComposerPipeline(renderer, scene, camera, width, height);
+
+  // Performance & Animation Loop state
+  let animationFrameId = null;
+  let isDisposed = false;
+  let clock = new THREE.Clock();
+  let scrollProgress = 0;
+  let mouseParallax = { x: 0, y: 0 };
+  let prefersReducedMotion = false;
+
+  // Check system prefers-reduced-motion
+  if (typeof window !== 'undefined' && window.matchMedia) {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    prefersReducedMotion = motionQuery.matches;
+    motionQuery.addEventListener('change', (e) => {
+      prefersReducedMotion = e.matches;
+    });
+  }
+
+  // Pre-warm WebGL shader compilation
+  renderer.compile(scene, camera);
+  if (onReady) onReady();
+
+  // Animation Loop
+  function tick() {
+    if (isDisposed) return;
+
+    const delta = clock.getDelta();
+    const elapsed = clock.getElapsedTime();
+
+    // Update Camera Spline & Point Light
+    cameraRig.update(scrollProgress, mouseParallax, delta, prefersReducedMotion);
+    cameraPointLight.position.copy(camera.position);
+
+    // Update Procedural Geometry
+    voxels.update(elapsed, prefersReducedMotion);
+    ribbons.update(elapsed);
+    monoliths.update(elapsed, prefersReducedMotion);
+    grid.update(elapsed);
+    nebula.update(elapsed, prefersReducedMotion);
+
+    // Update Post-processing & Render
+    composerPipeline.update(elapsed);
+    composerPipeline.render();
+
+    animationFrameId = requestAnimationFrame(tick);
+  }
+
+  // Start Loop
+  animationFrameId = requestAnimationFrame(tick);
+
+  return {
+    setScrollProgress(progress) {
+      scrollProgress = progress;
+    },
+
+    setMouseParallax(x, y) {
+      mouseParallax.x = x;
+      mouseParallax.y = y;
+    },
+
+    resize(newWidth, newHeight) {
+      if (isDisposed) return;
+      camera.aspect = newWidth / newHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(newWidth, newHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      composerPipeline.setSize(newWidth, newHeight);
+    },
+
+    dispose() {
+      isDisposed = true;
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+
+      // Dispose procedural builders
+      voxels.dispose();
+      ribbons.dispose();
+      monoliths.dispose();
+      grid.dispose();
+      nebula.dispose();
+      cameraRig.dispose();
+      composerPipeline.dispose();
+
+      // Clean lights
+      scene.remove(ambientLight);
+      ambientLight.dispose();
+      scene.remove(keyLight);
+      keyLight.dispose();
+      scene.remove(fillLight);
+      fillLight.dispose();
+      scene.remove(cameraPointLight);
+      cameraPointLight.dispose();
+
+      // Recursive scene disposal
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) {
+            obj.material.forEach(m => m.dispose());
+          } else {
+            obj.material.dispose();
+          }
+        }
+      });
+      scene.clear();
+
+      // Dispose WebGLRenderer and remove canvas
+      renderer.dispose();
+      renderer.forceContextLoss();
+      if (canvas.parentNode) {
+        canvas.parentNode.removeChild(canvas);
+      }
+    }
+  };
+}
