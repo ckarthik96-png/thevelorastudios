@@ -76,7 +76,8 @@ export function createSceneManager(container, onReady) {
   // Performance & Animation Loop state
   let animationFrameId = null;
   let isDisposed = false;
-  let clock = new THREE.Clock();
+  const startTime = performance.now();
+  let lastTime = startTime;
   let scrollProgress = 0;
   let mouseParallax = { x: 0, y: 0 };
   let prefersReducedMotion = false;
@@ -98,8 +99,10 @@ export function createSceneManager(container, onReady) {
   function tick() {
     if (isDisposed) return;
 
-    const delta = clock.getDelta();
-    const elapsed = clock.getElapsedTime();
+    const now = performance.now();
+    const delta = Math.min((now - lastTime) / 1000, 0.1);
+    const elapsed = (now - startTime) / 1000;
+    lastTime = now;
 
     // Update Camera Spline & Point Light
     cameraRig.update(scrollProgress, mouseParallax, delta, prefersReducedMotion);
