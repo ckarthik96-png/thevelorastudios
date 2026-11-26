@@ -31,15 +31,23 @@ html, body {
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  overflow-y: auto !important;
+  touch-action: pan-y;
   -webkit-font-smoothing: antialiased;
+}
+
+#root, #main-content {
+  min-height: 100%;
 }
 
 .experience-page-shell {
   position: relative;
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  min-height: 500vh;
+  height: 500vh;
   background-color: var(--color-obsidian-deep);
-  overflow: clip;
+  overflow-x: hidden;
+  touch-action: pan-y;
 }
 
 /* Virtual Scroll Track for 5 Sections (500vh) */
@@ -51,7 +59,6 @@ html, body {
   height: 500vh;
   pointer-events: none;
   z-index: -1;
-  visibility: hidden;
 }
 
 /* Fixed 3D WebGL Canvas Layer */
@@ -61,7 +68,7 @@ html, body {
   width: 100vw;
   height: 100vh;
   z-index: 1;
-  pointer-events: auto;
+  pointer-events: none;
   overflow: hidden;
 }
 
@@ -409,7 +416,7 @@ html, body {
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 /* Alternating card alignments */
@@ -430,6 +437,7 @@ html, body {
   max-width: 1480px;
   margin: 0 auto;
   padding: 0 48px;
+  pointer-events: none;
 }
 
 .experience-section-item.align-left .experience-section-container {
@@ -460,6 +468,7 @@ html, body {
   padding: 36px 38px;
   position: relative;
   overflow: hidden;
+  pointer-events: auto;
 }
 
 .experience-glass-card::before {

@@ -47,6 +47,12 @@ export default function ThreeScene({ onSceneReady, onScrollProgress, onSectionCh
     window.__lenis = lenis;
     window.__sceneManager = sceneManager;
 
+    // Refresh Lenis & ScrollTrigger measurements after layout
+    requestAnimationFrame(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
+
     // Listen to native window scroll as fallback
     const handleNativeScroll = () => {
       ScrollTrigger.update();
@@ -60,7 +66,7 @@ export default function ThreeScene({ onSceneReady, onScrollProgress, onSectionCh
         trigger: '#experience-scroll-track',
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.6,
+        scrub: 0.5,
         onUpdate: (self) => {
           const progress = self.progress;
           sceneManager.setScrollProgress(progress);
@@ -86,6 +92,7 @@ export default function ThreeScene({ onSceneReady, onScrollProgress, onSectionCh
       const w = window.innerWidth;
       const h = window.innerHeight;
       sceneManager.resize(w, h);
+      lenis.resize();
       ScrollTrigger.refresh();
     };
     window.addEventListener('resize', handleResize, { passive: true });
@@ -94,6 +101,7 @@ export default function ThreeScene({ onSceneReady, onScrollProgress, onSectionCh
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleNativeScroll);
 
       if (ctx) ctx.revert();
 
@@ -103,11 +111,13 @@ export default function ThreeScene({ onSceneReady, onScrollProgress, onSectionCh
       if (lenis) {
         lenis.destroy();
       }
-
       if (sceneManager) {
         sceneManager.dispose();
         sceneManager = null;
       }
+
+      delete window.__lenis;
+      delete window.__sceneManager;
     };
   }, [onSceneReady, onScrollProgress, onSectionChange]);
 
