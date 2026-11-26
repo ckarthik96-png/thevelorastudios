@@ -1,23 +1,24 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Menu, X, Compass, ExternalLink } from 'lucide-react';
+import { Rocket, Sparkles, Menu, X, Compass } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 import { EXPERIENCE_SECTIONS } from '../../data/experienceData';
 
 export default function ExperienceNav({ currentSectionIndex, onNavigateToSection, onOpenModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const currentSec = EXPERIENCE_SECTIONS[currentSectionIndex] || EXPERIENCE_SECTIONS[0];
 
   return (
     <header className="experience-nav-header" role="banner">
       <div className="experience-nav-inner">
-        {/* Brand Logo & Version Badge */}
+        {/* Brand Logo & Dynamic Section Status Pill matching Reference Render */}
         <div className="experience-nav-left">
           <Link to="/" className="experience-nav-logo" title="Return to Velora Studios Home">
             <BrandLogo theme="dark" size="default" />
           </Link>
           <div className="experience-nav-version font-mono">
             <span className="version-dot" />
-            <span className="version-tag">v1.0</span>
+            <span className="version-tag">SEC {currentSec.number} // {currentSec.name.toUpperCase()}</span>
           </div>
         </div>
 
@@ -31,7 +32,7 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
               onClick={() => onNavigateToSection(idx)}
             >
               <span className="tab-num">{sec.number}</span>
-              <span className="tab-title">{sec.id.toUpperCase()}</span>
+              <span className="tab-title">{sec.name}</span>
             </button>
           ))}
         </nav>
@@ -48,7 +49,7 @@ export default function ExperienceNav({ currentSectionIndex, onNavigateToSection
             className="btn btn-primary experience-nav-cta"
             onClick={onOpenModal}
           >
-            <Sparkles size={13} />
+            <Rocket size={13} />
             <span>Start a Project</span>
           </button>
 

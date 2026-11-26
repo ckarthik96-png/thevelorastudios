@@ -19,17 +19,19 @@ export function createSceneManager(container, onReady) {
   // 2. Camera Setup (FOV 48 for cinematic wide perspective)
   const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 350);
 
-  // 3. WebGL Renderer
+  // 3. High-Fidelity WebGL Renderer with Hardware Antialiasing
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
   const renderer = new THREE.WebGLRenderer({
     powerPreference: 'high-performance',
-    antialias: false,
+    antialias: true,
     stencil: false,
-    depth: true
+    depth: true,
+    alpha: false
   });
   renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(dpr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.15;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   // Append canvas to container
@@ -142,8 +144,9 @@ export function createSceneManager(container, onReady) {
       if (isDisposed) return;
       camera.aspect = newWidth / newHeight;
       camera.updateProjectionMatrix();
+      const currentDpr = Math.min(window.devicePixelRatio || 1, 2.0);
       renderer.setSize(newWidth, newHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(currentDpr);
       composerPipeline.setSize(newWidth, newHeight);
     },
 

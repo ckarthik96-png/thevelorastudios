@@ -34,7 +34,16 @@ export default function SectionOverlays({ currentSectionIndex, onOpenModal, onNa
                 {/* Video-Style Stacked Bold Display Headline */}
                 <h2 className="sec-headline font-display">
                   <span className="sec-headline-line1">{sec.headlineLine1}</span>
-                  <span className="sec-headline-line2">{sec.headlineLine2}</span>
+                  <span className="sec-headline-line2">
+                    {sec.headlineAccent ? (
+                      <>
+                        {sec.headlineLine2.replace(sec.headlineAccent, '')}
+                        <span className="sec-headline-accent">{sec.headlineAccent}</span>
+                      </>
+                    ) : (
+                      <span className="sec-headline-accent">{sec.headlineLine2}</span>
+                    )}
+                  </span>
                 </h2>
 
                 {/* Descriptive Copy */}

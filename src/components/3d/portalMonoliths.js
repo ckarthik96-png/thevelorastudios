@@ -18,27 +18,27 @@ export function createPortalMonoliths() {
 
   // 1. Calibrated materials for crisp geometry and rich embers
   const obsidianMat = new THREE.MeshStandardMaterial({
-    color: 0x080406,
-    roughness: 0.18,
-    metalness: 0.94
+    color: 0x060204,
+    roughness: 0.12,
+    metalness: 0.95
   });
   materials.push(obsidianMat);
 
   const emberNeonMat = new THREE.MeshStandardMaterial({
     color: 0xFF5722,
-    emissive: 0xFF3D00,
-    emissiveIntensity: 2.0,
-    roughness: 0.08,
-    metalness: 0.92
+    emissive: 0xFF6D00,
+    emissiveIntensity: 3.2,
+    roughness: 0.04,
+    metalness: 0.95
   });
   materials.push(emberNeonMat);
 
   const crimsonNeonMat = new THREE.MeshStandardMaterial({
     color: 0xFF1744,
     emissive: 0xFF1744,
-    emissiveIntensity: 1.8,
-    roughness: 0.10,
-    metalness: 0.90
+    emissiveIntensity: 2.8,
+    roughness: 0.06,
+    metalness: 0.92
   });
   materials.push(crimsonNeonMat);
 
@@ -46,7 +46,7 @@ export function createPortalMonoliths() {
     color: 0xFF6D00,
     wireframe: true,
     transparent: true,
-    opacity: 0.85
+    opacity: 0.90
   });
   materials.push(wireframeOrangeMat);
 
@@ -54,49 +54,50 @@ export function createPortalMonoliths() {
     color: 0xFFA726,
     wireframe: true,
     transparent: true,
-    opacity: 0.9
+    opacity: 0.92
   });
   materials.push(wireframeGoldMat);
 
   const glowingCubeMat = new THREE.MeshStandardMaterial({
-    color: 0xE50926,
-    emissive: 0xFF5722,
-    emissiveIntensity: 2.2,
-    roughness: 0.14,
-    metalness: 0.85
+    color: 0xD50000,
+    emissive: 0xB71C1C,
+    emissiveIntensity: 1.1,
+    roughness: 0.12,
+    metalness: 0.90
   });
   materials.push(glowingCubeMat);
 
-  // 2. Receding Tunnel of Concentric Portal Arches (centered at y = 3.6)
+  // 2. Receding Tunnel of Concentric Portal Arches (centered at y = 3.8)
   const portalArchesConfig = [
-    { z: -44, radius: 10.2, tube: 0.22, emissiveMat: emberNeonMat },
-    { z: -54, radius: 8.6, tube: 0.20, emissiveMat: crimsonNeonMat },
-    { z: -64, radius: 7.0, tube: 0.18, emissiveMat: emberNeonMat },
-    { z: -74, radius: 5.4, tube: 0.15, emissiveMat: crimsonNeonMat },
-    { z: -84, radius: 4.0, tube: 0.13, emissiveMat: emberNeonMat }
+    { z: -44, radius: 10.4, tube: 0.24, emissiveMat: emberNeonMat },
+    { z: -54, radius: 8.8, tube: 0.21, emissiveMat: crimsonNeonMat },
+    { z: -64, radius: 7.2, tube: 0.18, emissiveMat: emberNeonMat },
+    { z: -74, radius: 5.6, tube: 0.15, emissiveMat: crimsonNeonMat },
+    { z: -84, radius: 4.2, tube: 0.13, emissiveMat: emberNeonMat },
+    { z: -94, radius: 3.0, tube: 0.11, emissiveMat: emberNeonMat }
   ];
 
   const rotatingRings = [];
 
   portalArchesConfig.forEach((cfg, idx) => {
     // Outer dark obsidian support ring
-    const outerGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube * 1.4, 16, 64);
+    const outerGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube * 1.45, 16, 72);
     geometries.push(outerGeo);
     const outerMesh = new THREE.Mesh(outerGeo, obsidianMat);
-    outerMesh.position.set(0, 3.6, cfg.z);
+    outerMesh.position.set(0, 3.8, cfg.z);
     group.add(outerMesh);
 
     // Glowing neon ring arching overhead
-    const innerGeo = new THREE.TorusGeometry(cfg.radius * 0.96, cfg.tube, 16, 64);
+    const innerGeo = new THREE.TorusGeometry(cfg.radius * 0.96, cfg.tube, 16, 72);
     geometries.push(innerGeo);
     const innerMesh = new THREE.Mesh(innerGeo, cfg.emissiveMat);
-    innerMesh.position.set(0, 3.6, cfg.z);
+    innerMesh.position.set(0, 3.8, cfg.z);
     group.add(innerMesh);
 
     rotatingRings.push({
       outer: outerMesh,
       inner: innerMesh,
-      speed: (idx % 2 === 0 ? 1 : -1) * (0.08 + idx * 0.03)
+      speed: (idx % 2 === 0 ? 1 : -1) * (0.07 + idx * 0.025)
     });
   });
 
@@ -204,11 +205,11 @@ export function createPortalMonoliths() {
 
   // 7. Glowing Red Cubes (resting on the floor and tilted around the corridor)
   const cubeConfigs = [
-    { pos: [8.2, -3.2, -44], rot: [0.35, 0.55, 0.2], size: 1.5 },
-    { pos: [6.8, -2.4, -60], rot: [-0.25, 0.45, -0.35], size: 1.3 },
-    { pos: [-6.5, -2.6, -52], rot: [0.4, -0.3, 0.5], size: 1.35 },
-    { pos: [-3.6, -3.0, -70], rot: [0.2, 0.7, -0.15], size: 1.1 },
-    { pos: [4.4, -2.8, -76], rot: [-0.35, 0.25, 0.55], size: 1.0 }
+    { pos: [7.8, -3.1, -35], rot: [0.35, 0.55, 0.2], size: 1.8 },
+    { pos: [6.8, -2.5, -54], rot: [-0.25, 0.45, -0.35], size: 1.4 },
+    { pos: [-5.8, -2.8, -43], rot: [0.4, -0.3, 0.5], size: 1.5 },
+    { pos: [-4.2, -3.0, -68], rot: [0.2, 0.7, -0.15], size: 1.2 },
+    { pos: [4.8, -2.8, -76], rot: [-0.35, 0.25, 0.55], size: 1.1 }
   ];
 
   const glowingCubes = [];

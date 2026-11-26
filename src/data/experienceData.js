@@ -1,6 +1,7 @@
 export const EXPERIENCE_SECTIONS = [
   {
     id: "hero",
+    name: "Hero",
     number: "01",
     telemetry: "// 01.05 // GENESIS NEXUS",
     headlineLine1: "CINEMATIC VISION",
@@ -17,6 +18,7 @@ export const EXPERIENCE_SECTIONS = [
   },
   {
     id: "topology",
+    name: "Topology",
     number: "02",
     telemetry: "// 02.05 // VOXEL TOPOLOGY",
     headlineLine1: "PROCEDURAL",
@@ -33,6 +35,7 @@ export const EXPERIENCE_SECTIONS = [
   },
   {
     id: "technology",
+    name: "Technology",
     number: "03",
     telemetry: "// 03.05 // NEURAL SYNTHESIS",
     headlineLine1: "NEURAL VIDEO",
@@ -49,6 +52,7 @@ export const EXPERIENCE_SECTIONS = [
   },
   {
     id: "utility",
+    name: "Utility",
     number: "04",
     telemetry: "// 04.05 // BROADCAST COMPUTE",
     headlineLine1: "GLOBAL SCALE",
@@ -65,19 +69,22 @@ export const EXPERIENCE_SECTIONS = [
   },
   {
     id: "launch",
+    name: "Launch",
     number: "05",
-    telemetry: "// 05.05 // HORIZON TERMINAL",
-    headlineLine1: "OWN THE",
-    headlineLine2: "DIMENSION",
+    telemetry: "> TRANSMISSION READY // 05 · PRODUCTION LAUNCH",
+    headlineLine1: "Your Vision. Our",
+    headlineLine2: "Dimension. Ready to Film?",
+    headlineAccent: "Ready to Film?",
     headline: "Your Vision. Our Dimension. Ready to Film?",
-    align: "center",
-    description: "Partner with our directors, VFX artists, and AI engineers to craft your brand's next definitive visual masterpiece. Enter the grid and build without ceilings.",
+    align: "left",
+    description: "Partner with our directors, VFX artists, and AI engineers to craft your brand's next definitive visual masterpiece. Step through the portal.",
     metrics: [
       { label: "STUDIO STATUS", value: "BRIEFS OPEN" },
+      { label: "LOCATION", value: "GLOBAL HYBRID" },
       { label: "TURNAROUND", value: "RAPID DEPLOY" }
     ],
-    primaryAction: { label: "START A PROJECT ↗", modal: true },
-    secondaryAction: { label: "REPLAY JOURNEY ↺", replay: true }
+    primaryAction: { label: "✦ Start a Project", modal: true },
+    secondaryAction: { label: "Schedule Studio Call →", modal: true }
   }
 ];
 
@@ -88,13 +95,13 @@ export const CAMERA_SPLINE_CONFIG = {
     [16, 7, 20],      // Sec 02 Topology: Camera on the right looking left at voxel cluster (Card Right)
     [-14, 5, 2],      // Sec 03 Technology: Camera on the left entering conduit ribbon tunnel (Card Left)
     [14, 8, -20],     // Sec 04 Utility: Camera on the right looking at central crystalline neural lattice (Card Right)
-    [0, 3.8, -32]     // Sec 05 Launch: Symmetrical corridor framing concentric arches and vanishing core (Card Center)
+    [-1.6, 3.8, -32]  // Sec 05 Launch: Framed corridor framing concentric arches and vanishing core into right field
   ],
   lookAts: [
     [-2, 3, 10],      // Sec 01: Looking slightly down and left towards central nexus
     [-10, 6, 16],     // Sec 02: Looking across at voxel formations
     [6, 4, -14],      // Sec 03: Looking along the conduit curve into the tunnel
     [-4, 7, -28],     // Sec 04: Looking up at crystalline neural lattice
-    [0, 3.8, -90]     // Sec 05: Looking straight through the concentric portal arches into the core
+    [2.2, 3.8, -90]   // Sec 05: Looking through the concentric portal arches into the core
   ]
 };
