@@ -7,17 +7,29 @@ import { createPortalMonoliths } from './portalMonoliths';
 import { createEnergyGrid } from './energyGrid';
 import { createParticleNebula } from './particleNebula';
 
+function getAdaptiveFov(aspect) {
+  if (aspect < 0.6) {
+    return 64; // Portrait mobile (e.g. 390x844 aspect ~0.46) keeps wide 3D scenes in view
+  } else if (aspect < 0.8) {
+    return 58; // Portrait tablet / large phone
+  } else if (aspect < 1.0) {
+    return 52;
+  }
+  return 48; // Cinematic desktop FOV
+}
+
 export function createSceneManager(container, onReady) {
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
+  const aspect = width / height;
 
   // 1. Scene & Atmospheric Fog - Deep Crimson & Ember Cinematic Environment
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x060204);
   scene.fog = new THREE.FogExp2(0x0A0306, 0.016);
 
-  // 2. Camera Setup (FOV 48 for cinematic wide perspective)
-  const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 350);
+  // 2. Camera Setup (Responsive FOV: 48 desktop, 64 mobile portrait)
+  const camera = new THREE.PerspectiveCamera(getAdaptiveFov(aspect), aspect, 0.1, 350);
 
   // 3. High-Fidelity WebGL Renderer with Hardware Antialiasing
   const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
@@ -142,7 +154,9 @@ export function createSceneManager(container, onReady) {
 
     resize(newWidth, newHeight) {
       if (isDisposed) return;
-      camera.aspect = newWidth / newHeight;
+      const newAspect = newWidth / newHeight;
+      camera.aspect = newAspect;
+      camera.fov = getAdaptiveFov(newAspect);
       camera.updateProjectionMatrix();
       const currentDpr = Math.min(window.devicePixelRatio || 1, 2.0);
       renderer.setSize(newWidth, newHeight);
