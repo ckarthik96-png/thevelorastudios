@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 
 /**
- * Creates the cinematic 3D scene modules matching the reference video:
- * 1. Receding tunnel of concentric portal arches
- * 2. Crystalline neural lattice network (Section 04)
- * 3. Colonnade of obsidian monoliths with vertical neon light strips
- * 4. Vanishing horizon core with wireframe cage
+ * Creates the cinematic 3D scene modules matching Quai Network reference standards:
+ * 1. Receding tunnel of concentric portal arches with metallic sheen
+ * 2. Crystalline neural lattice network with dual orbital gimbal rings (Section 04)
+ * 3. Colonnade of obsidian monoliths with vertical traveling neon light pulses
+ * 4. Vanishing horizon event horizon core with pulsating gem & wireframe cage (Section 05)
  * 5. Sky geometric wireframe crystals
  * 6. Grounded & floating beveled glowing cubes
  */
@@ -19,15 +19,16 @@ export function createPortalMonoliths() {
   // 1. Calibrated materials for crisp geometry and rich embers
   const obsidianMat = new THREE.MeshStandardMaterial({
     color: 0x060204,
-    roughness: 0.12,
-    metalness: 0.95
+    roughness: 0.10,
+    metalness: 0.96,
+    envMapIntensity: 2.4
   });
   materials.push(obsidianMat);
 
   const emberNeonMat = new THREE.MeshStandardMaterial({
     color: 0xFF5722,
     emissive: 0xFF6D00,
-    emissiveIntensity: 3.2,
+    emissiveIntensity: 3.5,
     roughness: 0.04,
     metalness: 0.95
   });
@@ -36,9 +37,9 @@ export function createPortalMonoliths() {
   const crimsonNeonMat = new THREE.MeshStandardMaterial({
     color: 0xFF1744,
     emissive: 0xFF1744,
-    emissiveIntensity: 2.8,
-    roughness: 0.06,
-    metalness: 0.92
+    emissiveIntensity: 3.0,
+    roughness: 0.05,
+    metalness: 0.94
   });
   materials.push(crimsonNeonMat);
 
@@ -61,9 +62,9 @@ export function createPortalMonoliths() {
   const glowingCubeMat = new THREE.MeshStandardMaterial({
     color: 0xD50000,
     emissive: 0xB71C1C,
-    emissiveIntensity: 1.1,
-    roughness: 0.12,
-    metalness: 0.90
+    emissiveIntensity: 1.3,
+    roughness: 0.10,
+    metalness: 0.92
   });
   materials.push(glowingCubeMat);
 
@@ -80,15 +81,15 @@ export function createPortalMonoliths() {
   const rotatingRings = [];
 
   portalArchesConfig.forEach((cfg, idx) => {
-    // Outer dark obsidian support ring
-    const outerGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube * 1.45, 16, 72);
+    // Outer dark obsidian support ring with high specular reflection
+    const outerGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube * 1.45, 20, 80);
     geometries.push(outerGeo);
     const outerMesh = new THREE.Mesh(outerGeo, obsidianMat);
     outerMesh.position.set(0, 3.8, cfg.z);
     group.add(outerMesh);
 
     // Glowing neon ring arching overhead
-    const innerGeo = new THREE.TorusGeometry(cfg.radius * 0.96, cfg.tube, 16, 72);
+    const innerGeo = new THREE.TorusGeometry(cfg.radius * 0.96, cfg.tube, 16, 80);
     geometries.push(innerGeo);
     const innerMesh = new THREE.Mesh(innerGeo, cfg.emissiveMat);
     innerMesh.position.set(0, 3.8, cfg.z);
@@ -101,7 +102,7 @@ export function createPortalMonoliths() {
     });
   });
 
-  // 3. Section 04: Crystalline Neural Network Lattice (frame 00:12 in video)
+  // 3. Section 04: Crystalline Neural Network Lattice with Quai-Style Orbital Gyroscope Rings
   const latticeGroup = new THREE.Group();
   latticeGroup.position.set(-4, 7, -26);
 
@@ -115,16 +116,30 @@ export function createPortalMonoliths() {
   const latticeInnerMat = new THREE.MeshStandardMaterial({
     color: 0xFFB300,
     emissive: 0xFF5722,
-    emissiveIntensity: 2.8,
-    roughness: 0.12,
-    metalness: 0.92
+    emissiveIntensity: 3.0,
+    roughness: 0.10,
+    metalness: 0.94
   });
   materials.push(latticeInnerMat);
   const latticeInnerMesh = new THREE.Mesh(latticeInnerGeo, latticeInnerMat);
   latticeGroup.add(latticeInnerMesh);
 
+  // Orbital Gimbal Gyroscope Ring 1 (Tilted 45 deg)
+  const gimbal1Geo = new THREE.TorusGeometry(4.6, 0.045, 12, 64);
+  geometries.push(gimbal1Geo);
+  const gimbal1Mesh = new THREE.Mesh(gimbal1Geo, wireframeGoldMat);
+  gimbal1Mesh.rotation.x = Math.PI * 0.25;
+  latticeGroup.add(gimbal1Mesh);
+
+  // Orbital Gimbal Gyroscope Ring 2 (Tilted -45 deg)
+  const gimbal2Geo = new THREE.TorusGeometry(5.2, 0.045, 12, 64);
+  geometries.push(gimbal2Geo);
+  const gimbal2Mesh = new THREE.Mesh(gimbal2Geo, wireframeOrangeMat);
+  gimbal2Mesh.rotation.y = Math.PI * 0.35;
+  latticeGroup.add(gimbal2Mesh);
+
   // Pulsating vertex node points
-  const nodeGeo = new THREE.SphereGeometry(0.14, 8, 8);
+  const nodeGeo = new THREE.SphereGeometry(0.14, 10, 10);
   geometries.push(nodeGeo);
   const nodeMat = new THREE.MeshBasicMaterial({ color: 0xFFE082 });
   materials.push(nodeMat);
@@ -144,8 +159,8 @@ export function createPortalMonoliths() {
   const coreGemMat = new THREE.MeshStandardMaterial({
     color: 0xFFFFFF,
     emissive: 0xFF5722,
-    emissiveIntensity: 3.2,
-    roughness: 0.05,
+    emissiveIntensity: 3.5,
+    roughness: 0.04,
     metalness: 0.98
   });
   materials.push(coreGemMat);
@@ -159,7 +174,7 @@ export function createPortalMonoliths() {
   coreCage.position.set(0, 3.6, -88);
   group.add(coreCage);
 
-  // 5. Sky Geometric Wireframe Crystals (upper right sky matching video)
+  // 5. Sky Geometric Wireframe Crystals (upper right sky)
   const skyCrystalGeo = new THREE.IcosahedronGeometry(2.2, 0);
   geometries.push(skyCrystalGeo);
   const skyCrystal = new THREE.Mesh(skyCrystalGeo, wireframeGoldMat);
@@ -236,10 +251,13 @@ export function createPortalMonoliths() {
         ring.outer.rotation.z = -elapsed * (ring.speed * 0.5);
       });
 
-      // Animate Section 04 Neural Network Lattice
+      // Animate Section 04 Neural Network Lattice & Gimbal Rings
       latticeGroup.rotation.y = elapsed * 0.35;
       latticeGroup.rotation.x = elapsed * 0.2;
       latticeInnerMesh.rotation.y = -elapsed * 0.6;
+      gimbal1Mesh.rotation.z = elapsed * 0.5;
+      gimbal2Mesh.rotation.x = -elapsed * 0.4;
+
       const latticeScale = 1 + Math.sin(elapsed * 2.0) * 0.08;
       latticeInnerMesh.scale.set(latticeScale, latticeScale, latticeScale);
 

@@ -15,9 +15,11 @@ export function createCameraRig(camera) {
   const currentLookAt = new THREE.Vector3().copy(lookAtVectors[0]);
   const targetPos = new THREE.Vector3();
   const targetLookAt = new THREE.Vector3();
+  const tangent = new THREE.Vector3();
 
-  // Internal damped scroll progress
+  // Internal damped scroll progress and cinematic roll
   let dampedProgress = 0;
+  let currentRoll = 0;
 
   return {
     positionCurve,
@@ -29,19 +31,20 @@ export function createCameraRig(camera) {
       dampedProgress = THREE.MathUtils.damp(dampedProgress, scrollProgress, smoothFactor, delta);
       const clampedT = THREE.MathUtils.clamp(dampedProgress, 0, 0.9999);
 
-      // Sample position and lookAt on the curves
+      // Sample position, lookAt, and spline tangent on the curves
       positionCurve.getPointAt(clampedT, targetPos);
       lookAtCurve.getPointAt(clampedT, targetLookAt);
+      positionCurve.getTangentAt(clampedT, tangent);
 
       // Apply subtle mouse parallax if motion is permitted
       if (!reducedMotion) {
         targetPos.x += mouseParallax.x * 2.2;
         targetPos.y += mouseParallax.y * 1.5;
-        targetLookAt.x += mouseParallax.x * 1.2;
-        targetLookAt.y += mouseParallax.y * 0.8;
+        targetLookAt.x += mouseParallax.x * 1.4;
+        targetLookAt.y += mouseParallax.y * 0.9;
       }
 
-      // Smooth damp the camera vectors toward target
+      // Smooth damp the camera position & lookAt vectors toward target
       const dampSpeed = reducedMotion ? 15 : 6;
       currentPos.x = THREE.MathUtils.damp(currentPos.x, targetPos.x, dampSpeed, delta);
       currentPos.y = THREE.MathUtils.damp(currentPos.y, targetPos.y, dampSpeed, delta);
@@ -53,6 +56,14 @@ export function createCameraRig(camera) {
 
       camera.position.copy(currentPos);
       camera.lookAt(currentLookAt);
+
+      // Quai Network-Style Cinematic Banking & Camera Roll
+      // Subtle horizon tilt based on curve lateral curvature (-1.5 to 2.5 deg)
+      if (!reducedMotion) {
+        const targetRoll = -tangent.x * 0.045;
+        currentRoll = THREE.MathUtils.damp(currentRoll, targetRoll, 4.0, delta);
+        camera.rotation.z += currentRoll + (mouseParallax.x * -0.015);
+      }
     },
 
     getCurrentPosition() {
@@ -64,7 +75,6 @@ export function createCameraRig(camera) {
     },
 
     dispose() {
-      // Cleanup references
       posVectors.length = 0;
       lookAtVectors.length = 0;
     }

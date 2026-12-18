@@ -72,9 +72,9 @@ export function createEnergyGrid() {
 
   const floorMat = new THREE.MeshStandardMaterial({
     color: 0x050204,
-    roughness: 0.16,
-    metalness: 0.92,
-    envMapIntensity: 1.0
+    roughness: 0.10,
+    metalness: 0.96,
+    envMapIntensity: 2.2
   });
   materials.push(floorMat);
 

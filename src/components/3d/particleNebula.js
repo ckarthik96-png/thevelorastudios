@@ -28,7 +28,7 @@ const ParticleShader = {
       gl_Position = projectionMatrix * mvPosition;
 
       // Size attenuation based on distance to camera
-      gl_PointSize = aScale * (180.0 / -mvPosition.z);
+      gl_PointSize = aScale * (190.0 / -mvPosition.z);
 
       // Color variation across crimson, fiery orange, and golden amber
       float cMix = sin(aPhase + uTime * 0.2) * 0.5 + 0.5;
@@ -37,8 +37,8 @@ const ParticleShader = {
       vec3 colGold = vec3(1.0, 0.65, 0.15); // #FFA726
       vColor = mix(colCrimson, mix(colOrange, colGold, sin(aPhase * 2.0) * 0.5 + 0.5), cMix);
 
-      // Distance fade
-      vAlpha = smoothstep(120.0, 20.0, -mvPosition.z) * smoothstep(2.0, 10.0, -mvPosition.z);
+      // Distance fade for high depth clarity
+      vAlpha = smoothstep(130.0, 20.0, -mvPosition.z) * smoothstep(1.5, 9.0, -mvPosition.z);
     }
   `,
   fragmentShader: `
@@ -51,9 +51,9 @@ const ParticleShader = {
       float dist = length(coord);
       if (dist > 0.5) discard;
 
-      // Radiant radial core
-      float intensity = pow(1.0 - (dist * 2.0), 2.0);
-      gl_FragColor = vec4(vColor, intensity * vAlpha * 0.9);
+      // Radiant radial core with high-intensity center
+      float intensity = pow(1.0 - (dist * 2.0), 2.2);
+      gl_FragColor = vec4(vColor, intensity * vAlpha * 0.95);
     }
   `
 };
@@ -62,7 +62,7 @@ export function createParticleNebula() {
   const group = new THREE.Group();
   group.name = 'particle-nebula-group';
 
-  const particleCount = 1200;
+  const particleCount = 1500;
   const geometry = new THREE.BufferGeometry();
 
   const positions = new Float32Array(particleCount * 3);
@@ -73,12 +73,12 @@ export function createParticleNebula() {
   for (let i = 0; i < particleCount; i++) {
     const i3 = i * 3;
 
-    // Distribute along the flight path volume (x: -30 to 30, y: -5 to 30, z: -85 to 55)
-    positions[i3] = (Math.random() - 0.5) * 65;
-    positions[i3 + 1] = -2 + Math.random() * 32;
-    positions[i3 + 2] = -85 + Math.random() * 145;
+    // Distribute along the flight path volume (x: -32 to 32, y: -5 to 32, z: -90 to 55)
+    positions[i3] = (Math.random() - 0.5) * 68;
+    positions[i3 + 1] = -2 + Math.random() * 34;
+    positions[i3 + 2] = -90 + Math.random() * 150;
 
-    scales[i3 / 3] = 0.8 + Math.random() * 2.2;
+    scales[i3 / 3] = 0.8 + Math.random() * 2.4;
     speeds[i3 / 3] = 0.4 + Math.random() * 0.8;
     phases[i3 / 3] = Math.random() * Math.PI * 2;
   }

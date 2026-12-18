@@ -152,6 +152,128 @@ html, body {
   letter-spacing: 0.16em;
   color: var(--color-text-muted);
   font-weight: 500;
+  margin-bottom: 24px;
+}
+
+/* Preloader Top Telemetry & Audio Bar */
+.preloader-top-bar {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.70rem;
+  color: var(--color-text-muted);
+}
+
+.preloader-telemetry-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.12em;
+}
+
+.telemetry-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-crimson);
+  box-shadow: 0 0 8px var(--color-crimson-bright);
+  animation: pulse-glow 1.5s infinite;
+}
+
+.preloader-sound-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-text-secondary);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preloader-sound-toggle:hover {
+  background: rgba(229, 9, 38, 0.15);
+  border-color: rgba(229, 9, 38, 0.4);
+  color: #FFFFFF;
+}
+
+/* Quai Network-Style Skip Animation & Enter CTA */
+.preloader-action-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.preloader-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(229, 9, 38, 0.12);
+  border: 1px solid rgba(229, 9, 38, 0.45);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 16px rgba(229, 9, 38, 0.25);
+}
+
+.preloader-skip-btn:hover {
+  background: linear-gradient(135deg, rgba(229, 9, 38, 0.85) 0%, rgba(255, 87, 34, 0.85) 100%);
+  border-color: transparent;
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 4px 22px rgba(255, 87, 34, 0.55);
+}
+
+.skip-btn-icon {
+  color: var(--color-ember-bright);
+  transition: transform 0.2s ease;
+}
+
+.preloader-skip-btn:hover .skip-btn-icon {
+  transform: translateX(2px);
+  color: #FFFFFF;
+}
+
+.preloader-hint {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Preloader Bottom Technical Strip */
+.preloader-bottom-bar {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.preloader-bottom-bar .separator {
+  color: rgba(229, 9, 38, 0.5);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
 }
 
 /* ==========================================================================
@@ -482,6 +604,51 @@ html, body {
   height: 2px;
   background: linear-gradient(90deg, transparent 0%, #E50926 40%, #FF5722 80%, transparent 100%);
   opacity: 0.95;
+}
+
+/* Quai Network-Style High-Tech HUD Corner Brackets */
+.card-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.75;
+  z-index: 2;
+}
+
+.card-bracket-tl {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid var(--color-ember);
+  border-left: 2px solid var(--color-ember);
+}
+
+.card-bracket-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid var(--color-crimson);
+  border-right: 2px solid var(--color-crimson);
+}
+
+/* Ambient Watermark Section Numeral */
+.sec-watermark-num {
+  position: absolute;
+  right: 24px;
+  bottom: 12px;
+  font-size: clamp(5.5rem, 8vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.8;
+  color: #FFFFFF;
+  opacity: 0.038;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+  z-index: 0;
+}
+
+.experience-glass-card > *:not(.card-bracket):not(.sec-watermark-num) {
+  position: relative;
+  z-index: 1;
 }
 
 /* Section Tag Monospace Strip */
@@ -923,6 +1090,13 @@ html, body {
     border-radius: 16px;
     box-sizing: border-box;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.9), 0 0 20px rgba(229, 9, 38, 0.12);
+  }
+
+  .sec-watermark-num {
+    font-size: 4.8rem !important;
+    right: 12px !important;
+    bottom: 6px !important;
+    opacity: 0.025 !important;
   }
 
   .sec-telemetry-badge {

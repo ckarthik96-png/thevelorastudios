@@ -3121,9 +3121,9 @@ main {
 }
 
 .brand-official-logo-img {
-  height: 48px;
+  height: 44px;
   width: auto;
-  max-width: 140px;
+  max-width: 180px;
   object-fit: contain;
   display: block;
   transition: opacity var(--transition-fast), transform var(--transition-fast);
@@ -3135,23 +3135,23 @@ main {
 }
 
 .brand-logo-container.size-sm .brand-official-logo-img {
-  height: 40px;
-  max-width: 120px;
+  height: 36px;
+  max-width: 150px;
 }
 
 .brand-logo-container.size-md .brand-official-logo-img {
-  height: 52px;
-  max-width: 155px;
+  height: 44px;
+  max-width: 190px;
 }
 
 .brand-logo-container.size-lg .brand-official-logo-img {
-  height: 72px;
-  max-width: 210px;
+  height: 60px;
+  max-width: 240px;
 }
 
 .brand-logo-container.size-hero .brand-official-logo-img {
-  height: 125px;
-  max-width: 340px;
+  height: 110px;
+  max-width: 420px;
   filter: drop-shadow(0 8px 36px rgba(49, 95, 157, 0.28));
 }
 

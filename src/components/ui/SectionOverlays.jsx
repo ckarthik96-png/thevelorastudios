@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Sparkles, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { EXPERIENCE_SECTIONS } from '../../data/experienceData';
 
 export default function SectionOverlays({ currentSectionIndex, onOpenModal, onNavigateToSection }) {
@@ -25,6 +25,15 @@ export default function SectionOverlays({ currentSectionIndex, onOpenModal, onNa
           >
             <div className="experience-section-container">
               <div className="experience-glass-card">
+                {/* Quai Network-Style HUD Corner Brackets */}
+                <span className="card-bracket card-bracket-tl" aria-hidden="true" />
+                <span className="card-bracket card-bracket-br" aria-hidden="true" />
+
+                {/* Ambient Watermark Section Numeral */}
+                <div className="sec-watermark-num font-display" aria-hidden="true">
+                  {sec.number}
+                </div>
+
                 {/* Monospace Section Tag */}
                 <div className="sec-telemetry-badge font-mono">
                   <span className="sec-tag-dot" />
