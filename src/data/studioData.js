@@ -15,8 +15,8 @@ export const STUDIO_CONFIG = {
   clientMarkets: ["Dubai", "Saudi Arabia", "Canada", "Bangalore", "Chennai"],
   domain: "thevelorastudios.com",
   canonicalUrl: "https://thevelorastudios.com",
-  showreelUrl: "/videos/dubai-ai-festival-motion.mp4",
-  showreelPoster: "/videos/dubai-ai-festival-motion-poster.jpg",
+  showreelUrl: "/videos/velora-showreel-2026.mp4",
+  showreelPoster: "/videos/velora-showreel-2026-poster.jpg",
 
   // Contact Information
   email: "hello@thevelorastudios.com",
@@ -198,6 +198,25 @@ export const WORK_FILTERS = [
  * Portfolio Projects
  */
 export const PORTFOLIO_PROJECTS = [
+  {
+    id: "velora-studios-showreel",
+    title: "The Velora Studios — Brand & AI Showreel",
+    client: "The Velora Studios",
+    category: "Motion Graphics",
+    filterKey: "Motion Graphics",
+    year: "2026",
+    duration: "01:18",
+    image: "/videos/velora-showreel-2026-poster.jpg",
+    videoUrl: "/videos/velora-showreel-2026.mp4",
+    videoType: "video/mp4",
+    description: "Official studio showreel showcasing 4K cinema-grade production, interactive 3D particle choreography, motion graphics, and AI-powered brand storytelling.",
+    objective: "Present The Velora Studios' end-to-end visual production, procedural 3D motion, and generative AI capabilities in a single high-impact flagship reel.",
+    challenge: "Blend live-action pacing, real-time particle aesthetics, and multi-industry commercial visuals into one cohesive 78-second experience.",
+    solution: "Engineered a rhythm-driven edit anchored by custom particle typography, dynamic color grading, and seamless motion transitions.",
+    result: "Deployed as the flagship showreel across thevelorastudios.com for global client briefings in Dubai, Saudi Arabia, Canada, Bangalore, and Chennai.",
+    scope: ["Brand Showreel", "3D Particle Motion", "AI-Powered Visuals", "Sound Design"],
+    location: "Global"
+  },
   {
     id: "dubai-ai-festival",
     title: "Dubai AI Festival — 3D Motion Identity",
